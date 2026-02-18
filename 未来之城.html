@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>未来之城 - 寻找最适合你的城市</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            overflow: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        /* 页面容器 */
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .page.hidden {
+            opacity: 0;
+            transform: translateX(-100%);
+            pointer-events: none;
+        }
+        
+        .page.result-page {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* 输入页面样式 */
+        .main-content {
+            display: flex;
+            gap: 40px;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .input-section {
+            flex: 1;
+        }
+        
+        h2 {
+            color: #667eea;
+            margin-bottom: 25px;
+            font-size: 1.5em;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #555;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-weight: bold;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        /* 结果页面样式 */
+        .result-content {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 1000px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .result-header {
+            margin-bottom: 50px;
+        }
+        
+        .result-header h2 {
+            color: #667eea;
+            font-size: 2.2em;
+            margin-bottom: 15px;
+        }
+        
+        .result-header p {
+            color: #666;
+            font-size: 1.2em;
+        }
+        
+        .city-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .city-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 20px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .city-card.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .city-card:nth-child(1) {
+            animation-delay: 0.3s;
+        }
+        
+        .city-card:nth-child(2) {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            animation-delay: 0.6s;
+        }
+        
+        .city-card:nth-child(3) {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            animation-delay: 0.9s;
+        }
+        
+        .city-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .city-rank {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 4em;
+            font-weight: bold;
+            opacity: 0.2;
+        }
+        
+        .city-name {
+            font-size: 2.2em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .city-reason {
+            font-size: 1.2em;
+            line-height: 1.8;
+            text-align: left;
+        }
+        
+        /* 加载动画 */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+        }
+        
+        .loading-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .loading-text {
+            color: white;
+            font-size: 1.8em;
+            margin-top: 30px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .loading-circle {
+            width: 120px;
+            height: 120px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            animation: spin 2s linear infinite;
+            position: relative;
+        }
+        
+        .loading-circle::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-bottom: 4px solid white;
+            border-radius: 50%;
+            animation: spin 1.5s linear infinite reverse;
+        }
+        
+        .loading-dots {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .dot {
+            width: 15px;
+            height: 15px;
+            background: white;
+            border-radius: 50%;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        
+        .dot:nth-child(1) { animation-delay: 0s; }
+        .dot:nth-child(2) { animation-delay: 0.3s; }
+        .dot:nth-child(3) { animation-delay: 0.6s; }
+        
+        /* 动画关键帧 */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.5); opacity: 1; }
+        }
+        
+        /* 回到输入页按钮 */
+        .back-btn {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 40px;
+            font-weight: bold;
+        }
+        
+        .back-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .mbti-options {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .mbti-option {
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .mbti-option:hover {
+            border-color: #667eea;
+        }
+        
+        .mbti-option.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        @media (max-width: 968px) {
+            .main-content {
+                flex-direction: column;
+                padding: 20px;
+            }
+            
+            .mbti-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .city-card {
+                padding: 25px;
+            }
+            
+            .city-name {
+                font-size: 1.8em;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .main-content {
+                padding: 15px;
+            }
+            
+            .mbti-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .result-content {
+                padding: 20px;
+            }
+            
+            .city-card {
+                padding: 20px;
+            }
+            
+            .city-name {
+                font-size: 1.5em;
+            }
+            
+            .city-rank {
+                font-size: 3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 加载动画覆盖层 -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-circle"></div>
+        <div class="loading-text">正在探索你的未来之城...</div>
+        <div class="loading-dots">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+    </div>
+    
+    <!-- 输入页面 -->
+    <div id="inputPage" class="page">
+        <div class="container">
+            <header>
+                <h1>未来之城</h1>
+                <p class="subtitle">探索最适合你的城市</p>
+            </header>
+            
+            <div class="main-content">
+                <div class="input-section">
+                    <h2>请输入你的信息</h2>
+                    <form id="cityForm">
+                        <div class="form-group">
+                            <label for="birthday">生日</label>
+                            <input type="date" id="birthday" name="birthday" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="mbti">MBTI性格测试结果</label>
+                            <select id="mbti" name="mbti" required>
+                                <option value="">请选择你的MBTI类型</option>
+                                <option value="ISTJ">ISTJ - 物流师</option>
+                                <option value="ISFJ">ISFJ - 守卫者</option>
+                                <option value="INFJ">INFJ - 提倡者</option>
+                                <option value="INTJ">INTJ - 建筑师</option>
+                                <option value="ISTP">ISTP - 鉴赏家</option>
+                                <option value="ISFP">ISFP - 探险家</option>
+                                <option value="INFP">INFP - 调停者</option>
+                                <option value="INTP">INTP - 逻辑学家</option>
+                                <option value="ESTP">ESTP - 企业家</option>
+                                <option value="ESFP">ESFP - 表演者</option>
+                                <option value="ENFP">ENFP - 竞选者</option>
+                                <option value="ENTP">ENTP - 辩论家</option>
+                                <option value="ESTJ">ESTJ - 执行官</option>
+                                <option value="ESFJ">ESFJ - 领事</option>
+                                <option value="ENFJ">ENFJ - 主人公</option>
+                                <option value="ENTJ">ENTJ - 指挥官</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="skills">擅长的技能、领域或职业</label>
+                            <textarea id="skills" name="skills" placeholder="例如：编程、设计、金融、教育、医疗等" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">探索我的未来之城</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 结果页面 -->
+    <div id="resultPage" class="page result-page hidden">
+        <div class="result-content">
+            <div class="result-header">
+                <h2>✨ 你的未来之城已找到 ✨</h2>
+                <p>基于你的性格特质和技能，我们为你匹配了最适合的三座城市</p>
+            </div>
+            
+            <div id="cityResults" class="city-cards">
+                <!-- 结果将通过JavaScript动态生成 -->
+            </div>
+            
+            <button id="backBtn" class="back-btn">重新探索</button>
+        </div>
+    </div>
+    
+    <script>
+        // 城市数据库
+        const cities = [
+            { name: "北京", description: "中国的政治、文化和科技创新中心", industries: ["科技", "金融", "文化", "教育", "互联网"], vibe: "创新、多元、包容" },
+            { name: "上海", description: "国际化大都市，中国经济金融中心", industries: ["金融", "贸易", "航运", "科技", "时尚"], vibe: "现代、高效、开放" },
+            { name: "深圳", description: "中国硅谷，科技创新之都", industries: ["科技", "电子", "互联网", "创业", "制造业"], vibe: "年轻、活力、创新" },
+            { name: "杭州", description: "电商之都，数字经济领先城市", industries: ["互联网", "电商", "云计算", "人工智能", "文化创意"], vibe: "诗意、创新、宜居" },
+            { name: "广州", description: "千年商都，粤港澳大湾区核心", industries: ["贸易", "制造业", "金融", "汽车", "物流"], vibe: "务实、开放、包容" },
+            { name: "成都", description: "天府之国，休闲文化与科技创新并重", industries: ["电子信息", "生物医药", "金融", "旅游", "文化创意"], vibe: "休闲、宜居、活力" },
+            { name: "武汉", description: "九省通衢，国家中心城市", industries: ["汽车", "光电子", "生物医药", "金融", "教育"], vibe: "活力、创新、包容" },
+            { name: "西安", description: "十三朝古都，历史与现代交融", industries: ["航空航天", "电子信息", "文化旅游", "教育", "制造业"], vibe: "历史、厚重、创新" },
+            { name: "南京", description: "六朝古都，科教名城", industries: ["电子信息", "生物医药", "金融", "教育", "文化创意"], vibe: "儒雅、创新、宜居" },
+            { name: "苏州", description: "人间天堂，中国最强地级市", industries: ["电子信息", "装备制造", "生物医药", "金融", "旅游"], vibe: "精致、宜居、创新" },
+            { name: "重庆", description: "山城雾都，8D魔幻城市", industries: ["汽车", "电子信息", "装备制造", "金融", "旅游"], vibe: "热情、魔幻、活力" },
+            { name: "天津", description: "北方经济中心，国际化港口城市", industries: ["制造业", "金融", "航运", "科技", "教育"], vibe: "开放、多元、宜居" },
+            { name: "长沙", description: "媒体艺术之都，娱乐文化中心", industries: ["文化娱乐", "工程机械", "电子信息", "生物医药", "教育"], vibe: "娱乐、活力、创新" },
+            { name: "青岛", description: "帆船之都，海滨城市", industries: ["海洋经济", "装备制造", "啤酒", "旅游", "金融"], vibe: "浪漫、宜居、活力" },
+            { name: "郑州", description: "中原枢纽，国家中心城市", industries: ["物流", "汽车", "电子信息", "食品加工", "金融"], vibe: "包容、活力、发展" },
+            { name: "济南", description: "泉城，历史文化名城", industries: ["装备制造", "电子信息", "生物医药", "金融", "旅游"], vibe: "文化、宜居、创新" },
+            { name: "大连", description: "北方明珠，海滨城市", industries: ["装备制造", "石油化工", "海洋经济", "旅游", "金融"], vibe: "浪漫、宜居、活力" },
+            { name: "厦门", description: "海上花园，经济特区", industries: ["电子信息", "金融", "旅游", "生物医药", "贸易"], vibe: "宜居、浪漫、开放" },
+            { name: "福州", description: "榕城，海峡西岸经济中心", industries: ["电子信息", "机械制造", "化工", "金融", "旅游"], vibe: "宜居、开放、活力" },
+            { name: "合肥", description: "科技之都，综合性国家科学中心", industries: ["人工智能", "量子科技", "电子信息", "装备制造", "教育"], vibe: "创新、宜居、发展" }
+        ];
+        
+        // MBTI与城市匹配度
+        const mbtiCityMatch = {
+            "ISTJ": ["北京", "上海", "广州", "深圳", "成都"],
+            "ISFJ": ["成都", "杭州", "苏州", "厦门", "青岛"],
+            "INFJ": ["杭州", "南京", "西安", "成都", "厦门"],
+            "INTJ": ["深圳", "北京", "上海", "杭州", "合肥"],
+            "ISTP": ["重庆", "青岛", "大连", "厦门", "成都"],
+            "ISFP": ["苏州", "杭州", "厦门", "成都", "青岛"],
+            "INFP": ["杭州", "南京", "成都", "西安", "厦门"],
+            "INTP": ["深圳", "合肥", "北京", "上海", "杭州"],
+            "ESTP": ["上海", "广州", "深圳", "成都", "重庆"],
+            "ESFP": ["成都", "重庆", "长沙", "青岛", "厦门"],
+            "ENFP": ["杭州", "深圳", "成都", "长沙", "厦门"],
+            "ENTP": ["深圳", "上海", "北京", "杭州", "长沙"],
+            "ESTJ": ["北京", "上海", "广州", "深圳", "武汉"],
+            "ESFJ": ["成都", "杭州", "苏州", "武汉", "南京"],
+            "ENFJ": ["北京", "上海", "杭州", "成都", "武汉"],
+            "ENTJ": ["北京", "上海", "深圳", "广州", "杭州"]
+        };
+        
+        // 技能领域与城市匹配
+        const skillCityMap = {
+            "科技": ["深圳", "北京", "杭州", "上海", "合肥"],
+            "互联网": ["杭州", "深圳", "北京", "上海", "成都"],
+            "金融": ["上海", "北京", "深圳", "杭州", "广州"],
+            "设计": ["上海", "杭州", "深圳", "北京", "成都"],
+            "教育": ["北京", "上海", "南京", "武汉", "西安"],
+            "医疗": ["北京", "上海", "广州", "成都", "武汉"],
+            "制造": ["深圳", "上海", "苏州", "广州", "武汉"],
+            "贸易": ["上海", "广州", "深圳", "厦门", "杭州"],
+            "文化": ["北京", "上海", "杭州", "成都", "西安"],
+            "艺术": ["北京", "上海", "杭州", "成都", "长沙"],
+            "旅游": ["成都", "杭州", "厦门", "青岛", "西安"],
+            "物流": ["广州", "上海", "深圳", "郑州", "北京"],
+            "建筑": ["北京", "上海", "深圳", "杭州", "成都"],
+            "法律": ["北京", "上海", "深圳", "广州", "杭州"],
+            "咨询": ["北京", "上海", "深圳", "广州", "杭州"],
+            "营销": ["上海", "北京", "深圳", "杭州", "成都"],
+            "科研": ["北京", "上海", "合肥", "深圳", "杭州"],
+            "媒体": ["北京", "上海", "长沙", "杭州", "成都"],
+            "电竞": ["上海", "杭州", "深圳", "成都", "北京"],
+            "创业": ["深圳", "杭州", "北京", "上海", "成都"]
+        };
+        
+        // 根据生日计算星座
+        function getZodiacSign(birthday) {
+            const date = new Date(birthday);
+            const month = date.getMonth() + 1;
+            const day = date.getDate();
+            
+            if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) return "白羊座";
+            if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) return "金牛座";
+            if ((month === 5 && day >= 21) || (month === 6 && day <= 21)) return "双子座";
+            if ((month === 6 && day >= 22) || (month === 7 && day <= 22)) return "巨蟹座";
+            if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) return "狮子座";
+            if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) return "处女座";
+            if ((month === 9 && day >= 23) || (month === 10 && day <= 23)) return "天秤座";
+            if ((month === 10 && day >= 24) || (month === 11 && day <= 22)) return "天蝎座";
+            if ((month === 11 && day >= 23) || (month === 12 && day <= 21)) return "射手座";
+            if ((month === 12 && day >= 22) || (month === 1 && day <= 19)) return "摩羯座";
+            if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) return "水瓶座";
+            return "双鱼座";
+        }
+        
+        // 计算城市匹配分数
+        function calculateCityScores(birthday, mbti, skills) {
+            const zodiac = getZodiacSign(birthday);
+            const skillList = skills.toLowerCase().split(/[,，\s]+/);
+            
+            const scores = {};
+            
+            cities.forEach(city => {
+                let score = 0;
+                
+                // MBTI匹配
+                if (mbtiCityMatch[mbti] && mbtiCityMatch[mbti].includes(city.name)) {
+                    score += 40;
+                }
+                
+                // 技能匹配
+                skillList.forEach(skill => {
+                    for (const [key, cityList] of Object.entries(skillCityMap)) {
+                        if (skill.includes(key) && cityList.includes(city.name)) {
+                            score += 30;
+                            break;
+                        }
+                    }
+                });
+                
+                // 随机因素（10-30分）
+                score += Math.floor(Math.random() * 21) + 10;
+                
+                scores[city.name] = score;
+            });
+            
+            return scores;
+        }
+        
+        // 获取推荐城市
+        function getRecommendedCities(birthday, mbti, skills) {
+            const scores = calculateCityScores(birthday, mbti, skills);
+            
+            // 按分数排序
+            const sortedCities = Object.entries(scores)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 3)
+                .map(([name]) => cities.find(city => city.name === name));
+            
+            return sortedCities;
+        }
+        
+        // 生成推荐理由
+        function generateReason(city, mbti, skills) {
+            const reasons = [];
+            
+            if (mbtiCityMatch[mbti] && mbtiCityMatch[mbti].includes(city.name)) {
+                reasons.push(`${mbti}性格特质与${city.name}的城市氛围高度契合`);
+            }
+            
+            reasons.push(`${city.name}在${city.industries.join('、')}等领域发展迅速`);
+            
+            const skillWords = skills.toLowerCase().split(/[,，\s]+/);
+            const matchedIndustries = city.industries.filter(industry => 
+                skillWords.some(skill => skill.includes(industry) || industry.includes(skill))
+            );
+            
+            if (matchedIndustries.length > 0) {
+                reasons.push(`你的技能与${city.name}的${matchedIndustries.join('、')}产业需求匹配度高`);
+            }
+            
+            reasons.push(`${city.name}具有${city.vibe}的城市特质`);
+            
+            return reasons.join('。') + '。';
+        }
+        
+        // 显示城市卡片动画
+        function showCityCards() {
+            const cards = document.querySelectorAll('.city-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.classList.add('show');
+                }, index * 300);
+            });
+        }
+        
+        // 页面切换
+        function switchToResultPage() {
+            const inputPage = document.getElementById('inputPage');
+            const resultPage = document.getElementById('resultPage');
+            
+            inputPage.classList.add('hidden');
+            resultPage.classList.remove('hidden');
+            
+            // 延迟显示城市卡片，确保页面切换动画完成
+            setTimeout(showCityCards, 400);
+        }
+        
+        function switchToInputPage() {
+            const inputPage = document.getElementById('inputPage');
+            const resultPage = document.getElementById('resultPage');
+            
+            resultPage.classList.add('hidden');
+            inputPage.classList.remove('hidden');
+            
+            // 重置表单
+            document.getElementById('cityForm').reset();
+            // 清空结果
+            document.getElementById('cityResults').innerHTML = '';
+        }
+        
+        // 处理表单提交
+        document.getElementById('cityForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const birthday = document.getElementById('birthday').value;
+            const mbti = document.getElementById('mbti').value;
+            const skills = document.getElementById('skills').value;
+            
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            
+            // 显示加载动画
+            loadingOverlay.classList.add('active');
+            
+            // 模拟处理延迟（增强仪式感）
+            setTimeout(() => {
+                const recommendedCities = getRecommendedCities(birthday, mbti, skills);
+                
+                // 生成结果HTML
+                const resultsContainer = document.getElementById('cityResults');
+                resultsContainer.innerHTML = '';
+                
+                recommendedCities.forEach((city, index) => {
+                    const reason = generateReason(city, mbti, skills);
+                    
+                    const cityCard = document.createElement('div');
+                    cityCard.className = 'city-card';
+                    cityCard.innerHTML = `
+                        <div class="city-rank">${index + 1}</div>
+                        <div class="city-name">${city.name}</div>
+                        <div class="city-reason">${reason}</div>
+                    `;
+                    
+                    resultsContainer.appendChild(cityCard);
+                });
+                
+                // 隐藏加载动画
+                loadingOverlay.classList.remove('active');
+                
+                // 切换到结果页面
+                switchToResultPage();
+            }, 2500); // 延长延迟时间，增强仪式感
+        });
+        
+        // 返回按钮事件
+        document.getElementById('backBtn').addEventListener('click', switchToInputPage);
+    </script>
+</body>
+</html>

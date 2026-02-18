@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>周易·大衍卜筮</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Ma+Shan+Zheng&display=swap');
+        
+        :root {
+            --ink-deep: #1a1a1a;
+            --ink-medium: #3d3d3d;
+            --ink-light: #666666;
+            --paper-antique: #f8f4eb;
+            --paper-warm: #f5efe0;
+            --paper-shadow: #e8dcc8;
+            --accent-blue: #2c5282;
+            --accent-gold: #d69e2e;
+            --bamboo-green: #5a7247;
+            --jade-green: #7a9a5e;
+            --gold-antique: #b89655;
+            --gold-light: #d4b483;
+            --cloud-gray: #9ca3af;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+            background: var(--paper-antique);
+            min-height: 100vh;
+            color: var(--ink-deep);
+            position: relative;
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperTexture'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperTexture)'/%3E%3C/svg%3E");
+            opacity: 0.06;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 20% 30%, rgba(184, 150, 85, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(138, 154, 94, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 60px 30px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 70px;
+            position: relative;
+        }
+        
+        .header-decoration {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+        
+        .header-decoration::before,
+        .header-decoration::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-antique), transparent);
+            max-width: 120px;
+        }
+        
+        .header-decoration::before {
+            margin-right: 25px;
+        }
+        
+        .header-decoration::after {
+            margin-left: 25px;
+        }
+        
+        .bagua-symbol {
+            font-size: 1.8em;
+            color: var(--gold-antique);
+            opacity: 0.8;
+            font-family: 'Ma Shan Zheng', cursive;
+        }
+        
+        h1 {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 4em;
+            font-weight: 400;
+            color: var(--ink-deep);
+            margin-bottom: 15px;
+            letter-spacing: 0.3em;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h1::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--accent-gold);
+            opacity: 0.7;
+        }
+        
+        .subtitle {
+            font-size: 1.15em;
+            color: var(--ink-light);
+            letter-spacing: 0.5em;
+            position: relative;
+            padding-top: 20px;
+        }
+        
+        .subtitle::before {
+            content: '——— ☯ ———';
+            display: block;
+            color: var(--gold-antique);
+            margin-bottom: 15px;
+            font-size: 0.9em;
+            letter-spacing: 0.2em;
+        }
+        
+        .scroll-card {
+            background: linear-gradient(180deg, var(--paper-warm) 0%, var(--paper-antique) 100%);
+            border-radius: 4px;
+            padding: 50px 45px;
+            margin-bottom: 35px;
+            position: relative;
+            box-shadow: 
+                0 2px 8px rgba(0,0,0,0.04),
+                0 15px 40px rgba(184, 150, 85, 0.08),
+                inset 0 1px 0 rgba(255,255,255,0.5);
+            border: 1px solid rgba(184, 150, 85, 0.15);
+        }
+        
+        .scroll-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 25px;
+            right: 25px;
+            height: 6px;
+            background: linear-gradient(180deg, rgba(184, 150, 85, 0.2), transparent);
+        }
+        
+        .scroll-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 25px;
+            right: 25px;
+            height: 6px;
+            background: linear-gradient(0deg, rgba(184, 150, 85, 0.2), transparent);
+        }
+        
+        .scroll-corner {
+            position: absolute;
+            width: 45px;
+            height: 45px;
+            opacity: 0.35;
+        }
+        
+        .scroll-corner.top-left {
+            top: 18px;
+            left: 18px;
+            border-top: 2px solid var(--gold-antique);
+            border-left: 2px solid var(--gold-antique);
+        }
+        
+        .scroll-corner.top-right {
+            top: 18px;
+            right: 18px;
+            border-top: 2px solid var(--gold-antique);
+            border-right: 2px solid var(--gold-antique);
+        }
+        
+        .scroll-corner.bottom-left {
+            bottom: 18px;
+            left: 18px;
+            border-bottom: 2px solid var(--gold-antique);
+            border-left: 2px solid var(--gold-antique);
+        }
+        
+        .scroll-corner.bottom-right {
+            bottom: 18px;
+            right: 18px;
+            border-bottom: 2px solid var(--gold-antique);
+            border-right: 2px solid var(--gold-antique);
+        }
+        
+        .question-label {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.4em;
+            color: var(--ink-medium);
+            margin-bottom: 18px;
+            letter-spacing: 0.15em;
+            display: flex;
+            align-items: center;
+        }
+        
+        .question-label::before {
+            content: '「';
+            font-size: 1.8em;
+            margin-right: 10px;
+            color: var(--gold-antique);
+            line-height: 0.8;
+        }
+        
+        .question-label::after {
+            content: '」';
+            font-size: 1.8em;
+            margin-left: 10px;
+            color: var(--gold-antique);
+            line-height: 0.8;
+        }
+        
+        .question-input {
+            width: 100%;
+            padding: 20px 28px;
+            font-size: 1.1em;
+            border: 2px solid rgba(184, 150, 85, 0.25);
+            border-radius: 3px;
+            background: linear-gradient(135deg, #fffef9 0%, var(--paper-antique) 100%);
+            color: var(--ink-deep);
+            font-family: 'Noto Serif SC', serif;
+            transition: all 0.35s ease;
+            outline: none;
+        }
+        
+        .question-input:focus {
+            border-color: var(--gold-antique);
+            box-shadow: 0 0 0 6px rgba(184, 150, 85, 0.08), inset 0 1px 3px rgba(0,0,0,0.03);
+        }
+        
+        .hint-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px;
+        }
+        
+        .hint-btn {
+            padding: 10px 22px;
+            background: linear-gradient(135deg, var(--paper-antique) 0%, #fffef9 100%);
+            border: 1px solid rgba(184, 150, 85, 0.3);
+            border-radius: 25px;
+            color: var(--ink-medium);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 0.95em;
+            letter-spacing: 0.08em;
+        }
+        
+        .hint-btn:hover {
+            background: linear-gradient(135deg, var(--gold-antique) 0%, var(--gold-light) 100%);
+            color: #fff;
+            border-color: var(--gold-antique);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(184, 150, 85, 0.3);
+        }
+        
+        .divination-wrapper {
+            text-align: center;
+            margin: 50px 0;
+            position: relative;
+        }
+        
+        .divination-wrapper::before,
+        .divination-wrapper::after {
+            content: '═══════';
+            display: block;
+            color: var(--gold-antique);
+            opacity: 0.4;
+            letter-spacing: 0.3em;
+            margin: 25px 0;
+        }
+        
+        .divination-btn {
+            display: inline-block;
+            padding: 22px 70px;
+            font-size: 1.5em;
+            font-family: 'Ma Shan Zheng', cursive;
+            background: linear-gradient(135deg, var(--gold-antique) 0%, #8b6914 100%);
+            border: none;
+            border-radius: 4px;
+            color: #fff;
+            cursor: pointer;
+            letter-spacing: 0.4em;
+            transition: all 0.4s ease;
+            position: relative;
+            box-shadow: 0 8px 35px rgba(184, 150, 85, 0.3);
+            overflow: hidden;
+        }
+        
+        .divination-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+            transition: left 0.7s ease;
+        }
+        
+        .divination-btn:hover::before {
+            left: 100%;
+        }
+        
+        .divination-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 45px rgba(184, 150, 85, 0.4);
+        }
+        
+        .divination-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .loading-view {
+            text-align: center;
+            padding: 100px 20px;
+            display: none;
+        }
+        
+        .loading-view.active {
+            display: block;
+            animation: fadeInUp 0.6s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .loading-container {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .bagua-loading {
+            width: 120px;
+            height: 120px;
+            border: 3px solid var(--gold-antique);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            animation: rotateBagua 4s linear infinite;
+            margin: 0 auto 35px;
+            background: radial-gradient(circle, rgba(184, 150, 85, 0.05), transparent);
+        }
+        
+        @keyframes rotateBagua {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.8em;
+            color: var(--ink-medium);
+            letter-spacing: 0.2em;
+            animation: breathing 2.5s ease-in-out infinite;
+        }
+        
+        @keyframes breathing {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .result-view {
+            display: none;
+        }
+        
+        .result-view.active {
+            display: block;
+            animation: fadeInUp 0.7s ease;
+        }
+        
+        .user-question-display {
+            padding: 30px 40px;
+            background: linear-gradient(135deg, #fffef5 0%, var(--paper-warm) 100%);
+            border-radius: 4px;
+            margin-bottom: 45px;
+            border-left: 4px solid var(--gold-antique);
+            position: relative;
+        }
+        
+        .user-question-display::before {
+            content: '问';
+            position: absolute;
+            top: -15px;
+            left: 25px;
+            width: 40px;
+            height: 40px;
+            background: var(--accent-gold);
+            color: #fff;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.4em;
+            box-shadow: 0 4px 12px rgba(214, 158, 46, 0.3);
+        }
+        
+        .user-question-display strong {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.3em;
+            color: var(--ink-medium);
+            letter-spacing: 0.1em;
+        }
+        
+        .user-question-display .question-text {
+            font-size: 1.15em;
+            color: var(--ink-deep);
+            margin-top: 8px;
+            padding-left: 20px;
+        }
+        
+        .section-divider {
+            display: flex;
+            align-items: center;
+            margin: 55px 0 35px;
+        }
+        
+        .section-divider::before,
+        .section-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(184, 150, 85, 0.4), transparent);
+        }
+        
+        .section-divider::before {
+            margin-right: 25px;
+        }
+        
+        .section-divider::after {
+            margin-left: 25px;
+        }
+        
+        .section-title {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 2em;
+            color: var(--ink-deep);
+            letter-spacing: 0.2em;
+            position: relative;
+            white-space: nowrap;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 2px;
+            background: var(--gold-antique);
+            opacity: 0.7;
+        }
+        
+        .yao-numbers-container {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .yao-number-card {
+            width: 100px;
+            padding: 22px 12px;
+            text-align: center;
+            background: linear-gradient(135deg, #fffef9 0%, var(--paper-warm) 100%);
+            border-radius: 4px;
+            border: 2px solid rgba(184, 150, 85, 0.2);
+            transition: all 0.35s ease;
+            position: relative;
+        }
+        
+        .yao-number-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gold-antique);
+            opacity: 0.5;
+        }
+        
+        .yao-number-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(184, 150, 85, 0.2);
+        }
+        
+        .yao-number-card.changing {
+            border-color: var(--accent-gold);
+            background: linear-gradient(135deg, #fffdf5 0%, #fff8e6 100%);
+        }
+        
+        .yao-number-card.changing::before {
+            background: var(--accent-gold);
+        }
+        
+        .yao-number {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 2.5em;
+            color: var(--ink-deep);
+            margin-bottom: 8px;
+            line-height: 1;
+        }
+        
+        .yao-number-card.changing .yao-number {
+            color: var(--accent-gold);
+        }
+        
+        .yao-label-text {
+            font-size: 0.9em;
+            color: var(--ink-light);
+            letter-spacing: 0.1em;
+        }
+        
+        .explanation-box {
+            padding: 35px 40px;
+            background: linear-gradient(135deg, var(--paper-warm) 0%, #fffef9 100%);
+            border-radius: 4px;
+            border: 1px solid rgba(184, 150, 85, 0.2);
+            line-height: 2.3;
+        }
+        
+        .explanation-title {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.5em;
+            color: var(--ink-medium);
+            margin-bottom: 20px;
+            letter-spacing: 0.15em;
+        }
+        
+        .explanation-item {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .explanation-item::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: var(--gold-antique);
+        }
+        
+        .explanation-item strong {
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+        
+        .hexagrams-container {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin: 50px 0;
+            flex-wrap: wrap;
+        }
+        
+        .hexagram-panel {
+            flex: 1;
+            min-width: 320px;
+            max-width: 400px;
+            padding: 50px 40px;
+            background: linear-gradient(180deg, #fffef9 0%, var(--paper-antique) 100%);
+            border-radius: 4px;
+            border: 2px solid rgba(184, 150, 85, 0.25);
+            position: relative;
+            box-shadow: 0 8px 35px rgba(184, 150, 85, 0.12);
+        }
+        
+        .hexagram-panel.original {
+            border-color: var(--gold-antique);
+        }
+        
+        .hexagram-panel.original::before {
+            content: '本 卦';
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold-antique);
+            color: #fff;
+            padding: 6px 25px;
+            border-radius: 3px;
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.1em;
+            letter-spacing: 0.2em;
+            box-shadow: 0 4px 15px rgba(184, 150, 85, 0.3);
+        }
+        
+        .hexagram-panel.changed {
+            border-color: var(--jade-green);
+        }
+        
+        .hexagram-panel.changed::before {
+            content: '变 卦';
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--jade-green);
+            color: #fff;
+            padding: 6px 25px;
+            border-radius: 3px;
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.1em;
+            letter-spacing: 0.2em;
+            box-shadow: 0 4px 15px rgba(122, 154, 94, 0.3);
+        }
+        
+        .hexagram-name {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.9em;
+            color: var(--ink-deep);
+            text-align: center;
+            margin-bottom: 30px;
+            letter-spacing: 0.15em;
+            padding-top: 10px;
+        }
+        
+        .hexagram-lines {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            align-items: center;
+        }
+        
+        .yao-row {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            width: 100%;
+            justify-content: flex-start;
+        }
+        
+        .yao-label {
+            font-size: 1em;
+            font-weight: 600;
+            min-width: 75px;
+            text-align: right;
+            color: var(--ink-medium);
+            flex-shrink: 0;
+        }
+        
+        .hexagram-panel.original .yao-label {
+            color: var(--gold-antique);
+        }
+        
+        .hexagram-panel.changed .yao-label {
+            color: var(--jade-green);
+        }
+        
+        .hexagram-panel.changed .yao-label.highlight {
+            color: var(--accent-blue);
+        }
+        
+        .yao-line {
+            height: 24px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+        
+        .yao-line.yang {
+            width: 130px;
+            background: var(--ink-deep);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+        }
+        
+        .hexagram-panel.original .yao-line.yang {
+            background: var(--ink-deep);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            border: 3px solid #b89655;
+        }
+        
+        .hexagram-panel.changed .yao-line.yang {
+            background: var(--jade-green);
+            box-shadow: 0 4px 12px rgba(122, 154, 94, 0.5);
+            border: 3px solid #5a7247;
+        }
+        
+        .yao-line.yin {
+            width: 130px;
+            background: transparent;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            position: relative;
+        }
+        
+        .yao-line.yin::before,
+        .yao-line.yin::after {
+            content: '';
+            width: 55px;
+            height: 24px;
+            background: var(--ink-deep);
+            border-radius: 4px;
+        }
+        
+        .hexagram-panel.original .yao-line.yin::before,
+        .hexagram-panel.original .yao-line.yin::after {
+            background: var(--ink-deep);
+            border: 3px solid #b89655;
+        }
+        
+        .hexagram-panel.changed .yao-line.yin::before,
+        .hexagram-panel.changed .yao-line.yin::after {
+            background: var(--jade-green);
+            border: 3px solid #5a7247;
+        }
+        
+        .hexagram-panel.original .yao-line.yang.changing {
+            background: var(--accent-gold) !important;
+            box-shadow: 0 0 20px rgba(214, 158, 46, 0.6), 0 3px 10px rgba(0,0,0,0.25);
+            border: 3px solid #b89655;
+        }
+        
+        .hexagram-panel.original .yao-line.yin.changing::before,
+        .hexagram-panel.original .yao-line.yin.changing::after {
+            background: var(--accent-gold) !important;
+            border: 3px solid #b89655;
+        }
+        
+        .hexagram-panel.changed .yao-line.yang.changed-from-original {
+            background: var(--accent-blue) !important;
+            box-shadow: 0 0 20px rgba(44, 82, 130, 0.5), 0 3px 10px rgba(0,0,0,0.25);
+            border: 3px solid #1a365d;
+        }
+        
+        .hexagram-panel.changed .yao-line.yin.changed-from-original::before,
+        .hexagram-panel.changed .yao-line.yin.changed-from-original::after {
+            background: var(--accent-blue) !important;
+            border: 3px solid #1a365d;
+        }
+        
+        .yao-note {
+            font-size: 0.85em;
+            color: transparent;
+            min-width: 110px;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+        
+        .yao-note.visible {
+            color: inherit;
+        }
+        
+        .hexagram-panel.original .yao-note.visible {
+            color: var(--accent-gold);
+        }
+        
+        .hexagram-panel.changed .yao-note.visible {
+            color: var(--accent-blue);
+        }
+        
+        .interpretation-panel {
+            padding: 45px 50px;
+            background: linear-gradient(135deg, #fffef5 0%, var(--paper-warm) 100%);
+            border-radius: 4px;
+            border: 2px solid var(--gold-antique);
+            margin: 45px 0;
+            position: relative;
+            box-shadow: 0 12px 45px rgba(184, 150, 85, 0.15);
+        }
+        
+        .interpretation-panel::before {
+            content: '卦象解读';
+            position: absolute;
+            top: -22px;
+            left: 35px;
+            background: var(--accent-blue);
+            color: #fff;
+            padding: 8px 30px;
+            border-radius: 3px;
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.3em;
+            letter-spacing: 0.2em;
+            box-shadow: 0 5px 20px rgba(44, 82, 130, 0.3);
+        }
+        
+        .interpretation-content {
+            padding-top: 20px;
+            line-height: 2.4;
+        }
+        
+        .interpretation-point {
+            padding: 12px 0 12px 30px;
+            position: relative;
+            border-left: 3px solid rgba(184, 150, 85, 0.3);
+            margin: 15px 0;
+        }
+        
+        .interpretation-point::before {
+            content: '▸';
+            position: absolute;
+            left: 10px;
+            color: var(--gold-antique);
+        }
+        
+        .interpretation-point strong {
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+        
+        .gua-ci-panel {
+            padding: 35px 40px;
+            background: linear-gradient(135deg, #fffef9 0%, var(--paper-warm) 100%);
+            border-radius: 4px;
+            margin: 25px 0;
+            border-left: 5px solid var(--gold-antique);
+            position: relative;
+        }
+        
+        .gua-ci-panel.changed {
+            border-left-color: var(--jade-green);
+            background: linear-gradient(135deg, #f5faf0 0%, #fffef9 100%);
+        }
+        
+        .gua-ci-title {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.5em;
+            color: var(--gold-antique);
+            margin-bottom: 18px;
+            letter-spacing: 0.15em;
+        }
+        
+        .gua-ci-panel.changed .gua-ci-title {
+            color: var(--jade-green);
+        }
+        
+        .gua-ci-text {
+            font-size: 1.35em;
+            color: var(--ink-deep);
+            margin-bottom: 18px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            padding: 15px 20px;
+            background: rgba(255,255,255,0.6);
+            border-radius: 3px;
+            border: 1px dashed rgba(184, 150, 85, 0.3);
+        }
+        
+        .gua-ci-translation {
+            color: var(--ink-medium);
+            line-height: 2.2;
+            font-size: 1.05em;
+        }
+        
+        .yao-detail-panel {
+            padding: 25px 30px;
+            background: linear-gradient(135deg, #fffef9 0%, var(--paper-antique) 100%);
+            border-radius: 4px;
+            margin: 18px 0;
+            border-left: 4px solid rgba(184, 150, 85, 0.4);
+            transition: all 0.35s ease;
+        }
+        
+        .yao-detail-panel:hover {
+            transform: translateX(8px);
+            box-shadow: 0 5px 25px rgba(184, 150, 85, 0.12);
+        }
+        
+        .yao-detail-panel.changing {
+            border-left-color: var(--gold-antique);
+            background: linear-gradient(135deg, #fffef5 0%, var(--paper-warm) 100%);
+        }
+        
+        .yao-detail-panel.highlight {
+            border-left-color: var(--accent-gold);
+            background: linear-gradient(135deg, #fffdf5 0%, #fff8e6 100%);
+        }
+        
+        .yao-detail-panel.changed-panel {
+            border-left-color: var(--jade-green);
+            background: linear-gradient(135deg, #f5faf0 0%, #fffef9 100%);
+        }
+        
+        .yao-detail-name {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.35em;
+            color: var(--gold-antique);
+            margin-bottom: 12px;
+            letter-spacing: 0.1em;
+        }
+        
+        .yao-detail-panel.changed-panel .yao-detail-name {
+            color: var(--jade-green);
+        }
+        
+        .yao-detail-text {
+            font-size: 1.1em;
+            color: var(--ink-deep);
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .yao-detail-trans {
+            color: var(--ink-medium);
+            line-height: 2;
+            font-size: 1em;
+        }
+        
+        .restart-wrapper {
+            text-align: center;
+            margin: 60px 0 40px;
+        }
+        
+        .restart-btn {
+            display: inline-block;
+            padding: 18px 55px;
+            font-size: 1.25em;
+            font-family: 'Ma Shan Zheng', cursive;
+            background: transparent;
+            border: 2px solid var(--gold-antique);
+            border-radius: 4px;
+            color: var(--gold-antique);
+            cursor: pointer;
+            letter-spacing: 0.3em;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .restart-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--gold-antique) 0%, var(--gold-light) 100%);
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+        
+        .restart-btn:hover::before {
+            left: 0;
+        }
+        
+        .restart-btn:hover {
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(184, 150, 85, 0.3);
+        }
+        
+        .start-view {
+            display: block;
+        }
+        
+        .start-view.hidden {
+            display: none;
+        }
+        
+        .seal-decoration {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            border: 3px solid var(--gold-antique);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.6em;
+            color: var(--gold-antique);
+            opacity: 0.18;
+            transform: rotate(-15deg);
+            pointer-events: none;
+        }
+        
+        .seal-decoration.top-right {
+            top: 30px;
+            right: 50px;
+        }
+        
+        .seal-decoration.bottom-left {
+            bottom: 40px;
+            left: 60px;
+            transform: rotate(12deg);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 20px;
+            }
+            
+            h1 {
+                font-size: 2.8em;
+                letter-spacing: 0.2em;
+            }
+            
+            .scroll-card {
+                padding: 35px 25px;
+            }
+            
+            .hexagrams-container {
+                gap: 35px;
+            }
+            
+            .hexagram-panel {
+                min-width: 100%;
+            }
+            
+            .interpretation-panel {
+                padding: 35px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="seal-decoration top-right">易</div>
+    <div class="seal-decoration bottom-left">經</div>
+    
+    <div class="container">
+        <header class="header">
+            <div class="header-decoration">
+                <span class="bagua-symbol">☰</span>
+                <span class="bagua-symbol">☷</span>
+                <span class="bagua-symbol">☲</span>
+                <span class="bagua-symbol">☵</span>
+            </div>
+            <h1>周易·大衍卜筮</h1>
+            <p class="subtitle">大衍之数五十 其用四十有九</p>
+        </header>
+        
+        <div id="startView" class="start-view">
+            <div class="scroll-card">
+                <div class="scroll-corner top-left"></div>
+                <div class="scroll-corner top-right"></div>
+                <div class="scroll-corner bottom-left"></div>
+                <div class="scroll-corner bottom-right"></div>
+                
+                <div class="question-label">请输入您想问的问题</div>
+                <input type="text" id="userQuestion" class="question-input" placeholder="心诚则灵，无事不占...">
+                
+                <div class="hint-buttons">
+                    <button class="hint-btn" onclick="setQuestion('关于事业运势')">关于事业运势</button>
+                    <button class="hint-btn" onclick="setQuestion('关于感情婚姻')">关于感情婚姻</button>
+                    <button class="hint-btn" onclick="setQuestion('关于财运财富')">关于财运财富</button>
+                    <button class="hint-btn" onclick="setQuestion('关于健康身体')">关于健康身体</button>
+                    <button class="hint-btn" onclick="setQuestion('关于学业考试')">关于学业考试</button>
+                    <button class="hint-btn" onclick="setQuestion('关于人际关系')">关于人际关系</button>
+                </div>
+            </div>
+            
+            <div class="divination-wrapper">
+                <button class="divination-btn" id="divinationBtn" onclick="startDivination()">
+                    起 卦 问 卜
+                </button>
+            </div>
+        </div>
+        
+        <div id="loadingView" class="loading-view">
+            <div class="loading-container">
+                <div class="bagua-loading">☯</div>
+                <div class="loading-text" id="loadingText">准备蓍草...</div>
+            </div>
+        </div>
+        
+        <div id="resultView" class="result-view">
+            <div id="resultContent"></div>
+            
+            <div class="restart-wrapper">
+                <button class="restart-btn" onclick="restart()">再 起 一 卦</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const HEXAGRAMS = [
+            {
+                name: '乾为天',
+                guaci: '元亨利贞。',
+                guaciTrans: '【白话】大吉大利，万事如意。这是天道刚健的象征，君子应该像天一样自强不息，不断进取。',
+                yaoci: [
+                    { name: '初九', text: '潜龙勿用。', trans: '【白话】龙潜伏在深渊中，暂时不要有所作为。时机未到，应该耐心等待，积蓄力量。' },
+                    { name: '九二', text: '见龙在田，利见大人。', trans: '【白话】龙出现在田野上，有利于见到大人物。此时可以崭露头角，会得到贵人相助。' },
+                    { name: '九三', text: '君子终日乾乾，夕惕若厉，无咎。', trans: '【白话】君子整天自强不息，到了晚上仍然警惕谨慎，就不会有灾祸。要勤奋努力，时刻保持警惕。' },
+                    { name: '九四', text: '或跃在渊，无咎。', trans: '【白话】龙或者腾跃上进，或者退处在深渊，都不会有灾祸。此时可以根据时机灵活选择进退。' },
+                    { name: '九五', text: '飞龙在天，利见大人。', trans: '【白话】龙飞腾在天上，有利于见到大人物。这是最鼎盛的时期，事业有成，会得到极大的发展。' },
+                    { name: '上九', text: '亢龙有悔。', trans: '【白话】龙飞得过高，会有悔恨。物极必反，不要过于骄傲自满，要懂得适可而止。' }
+                ]
+            },
+            {
+                name: '坤为地',
+                guaci: '元亨，利牝马之贞。君子有攸往，先迷后得主，利。西南得朋，东北丧朋。安贞吉。',
+                guaciTrans: '【白话】元始亨通，利于像母马那样坚守正道。君子有所前往，先会迷失方向，后来会找到主人，有利。往西南会得到朋友，往东北会失去朋友。安守正道吉祥。',
+                yaoci: [
+                    { name: '初六', text: '履霜，坚冰至。', trans: '【白话】踩着霜，就知道结冰的季节要到了。见微知著，要警惕事物的发展趋势。' },
+                    { name: '六二', text: '直方大，不习无不利。', trans: '【白话】正直、方正、宏大，不需要学习也没有不利。保持品德端正，自然会顺利。' },
+                    { name: '六三', text: '含章可贞。或从王事，无成有终。', trans: '【白话】蕴含文采，可以坚守正道。或者辅佐君王的事业，不自居成功，却有好的结果。' },
+                    { name: '六四', text: '括囊，无咎无誉。', trans: '【白话】扎紧口袋，没有灾祸也没有荣誉。此时应该谨言慎行，不要多管闲事。' },
+                    { name: '六五', text: '黄裳，元吉。', trans: '【白话】黄色的下裙，大吉。保持中庸之道，谦虚谨慎，会非常吉祥。' },
+                    { name: '上六', text: '龙战于野，其血玄黄。', trans: '【白话】龙在野外战斗，流出的血是青黄色的。阴阳相争，两败俱伤，要避免冲突。' }
+                ]
+            },
+            {
+                name: '水雷屯',
+                guaci: '元亨利贞，勿用有攸往，利建侯。',
+                guaciTrans: '【白话】元始亨通顺利贞正，但不要有所前往，利于建立诸侯。事物初创，困难重重，但前景光明，适合建立基业。',
+                yaoci: [
+                    { name: '初九', text: '磐桓，利居贞，利建侯。', trans: '【白话】徘徊不前，利于居守正道，利于建立诸侯。虽然踌躇，但只要坚守正道，就能建功立业。' },
+                    { name: '六二', text: '屯如邅如，乘马班如。匪寇婚媾，女子贞不字，十年乃字。', trans: '【白话】困难重重，徘徊难进，骑马的人纷纷而来。不是强盗，而是来求婚的。女子坚守正道不急于出嫁，十年后才出嫁。' },
+                    { name: '六三', text: '即鹿无虞，惟入于林中，君子几不如舍，往吝。', trans: '【白话】追逐鹿而没有虞人引导，只会进入林中。君子见机不如舍弃，前往会有困难。' },
+                    { name: '六四', text: '乘马班如，求婚媾，往吉，无不利。', trans: '【白话】骑马的人纷纷而来，求婚，前往吉祥，没有不利。此时行动会顺利。' },
+                    { name: '九五', text: '屯其膏，小贞吉，大贞凶。', trans: '【白话】囤积油脂，小事坚守正道吉祥，大事坚守正道凶险。要根据事情大小采取不同策略。' },
+                    { name: '上六', text: '乘马班如，泣血涟如。', trans: '【白话】骑马的人纷纷而来，哭得血泪涟涟。困难到了极点，但物极必反。' }
+                ]
+            },
+            {
+                name: '山水蒙',
+                guaci: '亨。匪我求童蒙，童蒙求我。初筮告，再三渎，渎则不告。利贞。',
+                guaciTrans: '【白话】亨通。不是我去求蒙昧的儿童，而是蒙昧的儿童来求我。初次占卜告诉他，再三占卜就是亵渎，亵渎就不告诉他。利于坚守正道。',
+                yaoci: [
+                    { name: '初六', text: '发蒙，利用刑人，用说桎梏，以往吝。', trans: '【白话】启发蒙昧，利于用刑罚来规范人，但要去掉刑具，前往会有困难。' },
+                    { name: '九二', text: '包蒙吉，纳妇吉，子克家。', trans: '【白话】包容蒙昧吉祥，娶媳妇吉祥，儿子能治家。' },
+                    { name: '六三', text: '勿用取女，见金夫，不有躬，无攸利。', trans: '【白话】不要娶这样的女子，见到有钱的男人就失去自身，没有什么好处。' },
+                    { name: '六四', text: '困蒙，吝。', trans: '【白话】困于蒙昧，有困难。' },
+                    { name: '六五', text: '童蒙，吉。', trans: '【白话】儿童般的蒙昧，吉祥。保持纯真反而好。' },
+                    { name: '上九', text: '击蒙，不利为寇，利御寇。', trans: '【白话】打击蒙昧，不利于做盗贼，利于抵御盗贼。' }
+                ]
+            },
+            {
+                name: '水天需',
+                guaci: '有孚，光亨，贞吉。利涉大川。',
+                guaciTrans: '【白话】有诚信，光明亨通，坚守正道吉祥。利于渡过大江大河。在等待中保持诚信，最终会成功。',
+                yaoci: [
+                    { name: '初九', text: '需于郊，利用恒，无咎。', trans: '【白话】在郊外等待，利于保持恒心，没有灾祸。' },
+                    { name: '九二', text: '需于沙，小有言，终吉。', trans: '【白话】在沙滩上等待，小有言语中伤，最终吉祥。' },
+                    { name: '九三', text: '需于泥，致寇至。', trans: '【白话】在泥沼中等待，会招致盗贼到来。' },
+                    { name: '六四', text: '需于血，出自穴。', trans: '【白话】在血泊中等待，从洞穴中出来。' },
+                    { name: '九五', text: '需于酒食，贞吉。', trans: '【白话】在酒食中等待，坚守正道吉祥。' },
+                    { name: '上六', text: '入于穴，有不速之客三人来，敬之终吉。', trans: '【白话】进入洞穴，有三位不请自来的客人，恭敬对待他们最终吉祥。' }
+                ]
+            },
+            {
+                name: '天水讼',
+                guaci: '有孚，窒惕，中吉，终凶。利见大人，不利涉大川。',
+                guaciTrans: '【白话】有诚信，但被阻塞，要警惕，中间吉祥，最终凶险。利于见到大人物，不利于渡过大江大河。',
+                yaoci: [
+                    { name: '初六', text: '不永所事，小有言，终吉。', trans: '【白话】不长久做所做的事，小有言语中伤，最终吉祥。' },
+                    { name: '九二', text: '不克讼，归而逋，其邑人三百户，无眚。', trans: '【白话】诉讼失败，回来后逃跑，他的邑人有三百户，没有灾祸。' },
+                    { name: '六三', text: '食旧德，贞厉，终吉。或从王事，无成。', trans: '【白话】享用旧有的恩德，坚守正道有危险，最终吉祥。或者辅佐君王的事业，没有成就。' },
+                    { name: '九四', text: '不克讼，复即命，渝，安贞吉。', trans: '【白话】诉讼失败，回来顺从命令，改变做法，安守正道吉祥。' },
+                    { name: '九五', text: '讼，元吉。', trans: '【白话】诉讼，大吉。' },
+                    { name: '上九', text: '或锡之鞶带，终朝三褫之。', trans: '【白话】或许被赐予大带，一天之内被剥夺三次。' }
+                ]
+            },
+            {
+                name: '地天泰',
+                guaci: '小往大来，吉亨。',
+                guaciTrans: '【白话】小的出去，大的进来，吉祥亨通。这是阴阳交泰的象征，天地交感，万物亨通，事业顺利。',
+                yaoci: [
+                    { name: '初九', text: '拔茅茹，以其汇，征吉。', trans: '【白话】拔茅草，因为它们同类相连，出征吉祥。' },
+                    { name: '九二', text: '包荒，用冯河，不遐遗，朋亡，得尚于中行。', trans: '【白话】包容广大，徒步过河，不遗忘远方，朋友丧失，在中正之道中得到奖赏。' },
+                    { name: '九三', text: '无平不陂，无往不复，艰贞无咎。勿恤其孚，于食有福。', trans: '【白话】没有平地不变斜坡的，没有去了不回来的，艰难中坚守正道没有灾祸。不要忧虑诚信，在饮食上有福分。' },
+                    { name: '六四', text: '翩翩不富，以其邻，不戒以孚。', trans: '【白话】轻浮不富有，因为邻居，不戒备有诚信。' },
+                    { name: '六五', text: '帝乙归妹，以祉元吉。', trans: '【白话】帝乙嫁妹妹，因此得福大吉。' },
+                    { name: '上六', text: '城复于隍，勿用师，自邑告命，贞吝。', trans: '【白话】城墙倒塌在壕沟中，不要用兵，从自己的城邑来报告命令，坚守正道有困难。' }
+                ]
+            },
+            {
+                name: '天地否',
+                guaci: '否之匪人，不利君子贞，大往小来。',
+                guaciTrans: '【白话】闭塞不通，不是人道，不利于君子坚守正道，大的出去，小的进来。阴阳不交，万物不通，事业受阻。',
+                yaoci: [
+                    { name: '初六', text: '拔茅茹，以其汇，贞吉，亨。', trans: '【白话】拔茅草，因为它们同类相连，坚守正道吉祥，亨通。' },
+                    { name: '六二', text: '包承，小人吉，大人否，亨。', trans: '【白话】包容承受，小人吉祥，大人闭塞不通，但亨通。' },
+                    { name: '六三', text: '包羞。', trans: '【白话】包容羞辱。' },
+                    { name: '九四', text: '有命无咎，畴离祉。', trans: '【白话】有天命没有灾祸，谁依附谁得福。' },
+                    { name: '九五', text: '休否，大人吉。其亡其亡，系于苞桑。', trans: '【白话】休止闭塞，大人吉祥。灭亡啊灭亡，系在桑树上。' },
+                    { name: '上九', text: '倾否，先否后喜。', trans: '【白话】倾覆闭塞，先闭塞后喜悦。' }
+                ]
+            },
+            {
+                name: '地水师',
+                guaci: '贞，丈人吉，无咎。',
+                guaciTrans: '【白话】坚守正道，老成持重的人吉祥，没有灾祸。用兵要以正道，要有老成持重的将领。',
+                yaoci: [
+                    { name: '初六', text: '师出以律，否臧凶。', trans: '【白话】军队出动要有纪律，否则凶险。' },
+                    { name: '九二', text: '在师中，吉无咎，王三锡命。', trans: '【白话】在军队中，吉祥没有灾祸，君王三次赐予命令。' },
+                    { name: '六三', text: '师或舆尸，凶。', trans: '【白话】军队或许载着尸体回来，凶险。' },
+                    { name: '六四', text: '师左次，无咎。', trans: '【白话】军队撤退驻扎，没有灾祸。' },
+                    { name: '六五', text: '田有禽，利执言，无咎。长子帅师，弟子舆尸，贞凶。', trans: '【白话】田野有禽兽，利于执行命令，没有灾祸。长子率领军队，弟子载着尸体回来，坚守正道凶险。' },
+                    { name: '上六', text: '大君有命，开国承家，小人勿用。', trans: '【白话】天子有命令，开国承家，小人不要用。' }
+                ]
+            },
+            {
+                name: '水地比',
+                guaci: '吉。原筮，元永贞，无咎。不宁方来，后夫凶。',
+                guaciTrans: '【白话】吉祥。再一次占卜，元始、永远坚守正道，没有灾祸。不安宁的地方才来，后来的人凶险。',
+                yaoci: [
+                    { name: '初六', text: '有孚比之，无咎。有孚盈缶，终来有它吉。', trans: '【白话】有诚信来亲近，没有灾祸。有诚信充满瓦器，最终会有其他吉祥。' },
+                    { name: '六二', text: '比之自内，贞吉。', trans: '【白话】从内部来亲近，坚守正道吉祥。' },
+                    { name: '六三', text: '比之匪人。', trans: '【白话】亲近不该亲近的人。' },
+                    { name: '六四', text: '外比之，贞吉。', trans: '【白话】从外部来亲近，坚守正道吉祥。' },
+                    { name: '九五', text: '显比，王用三驱，失前禽，邑人不诫，吉。', trans: '【白话】公开亲近，君王用三驱之礼，失去前面的禽兽，邑人不戒备，吉祥。' },
+                    { name: '上六', text: '比之无首，凶。', trans: '【白话】亲近没有首领，凶险。' }
+                ]
+            },
+            {
+                name: '风天小畜',
+                guaci: '亨。密云不雨，自我西郊。',
+                guaciTrans: '【白话】亨通。浓云密布但不下雨，从我西边的郊外升起。',
+                yaoci: [
+                    { name: '初九', text: '复自道，何其咎，吉。', trans: '【白话】从正道回来，有什么灾祸，吉祥。' },
+                    { name: '九二', text: '牵复，吉。', trans: '【白话】被牵连回来，吉祥。' },
+                    { name: '九三', text: '舆说辐，夫妻反目。', trans: '【白话】车子脱掉辐条，夫妻反目。' },
+                    { name: '六四', text: '有孚，血去惕出，无咎。', trans: '【白话】有诚信，消除忧虑和恐惧，没有灾祸。' },
+                    { name: '九五', text: '有孚挛如，富以其邻。', trans: '【白话】有诚信牵连，用邻居来致富。' },
+                    { name: '上九', text: '既雨既处，尚德载，妇贞厉，月几望，君子征凶。', trans: '【白话】已经下雨已经停止，还能承载，妇人坚守正道有危险，月亮接近圆满，君子出征凶险。' }
+                ]
+            },
+            {
+                name: '天泽履',
+                guaci: '履虎尾，不咥人，亨。',
+                guaciTrans: '【白话】踩到老虎尾巴，老虎不咬人，亨通。',
+                yaoci: [
+                    { name: '初九', text: '素履，往无咎。', trans: '【白话】朴素地行走，前往没有灾祸。' },
+                    { name: '九二', text: '履道坦坦，幽人贞吉。', trans: '【白话】行走的道路平坦，隐居的人坚守正道吉祥。' },
+                    { name: '六三', text: '眇能视，跛能履，履虎尾，咥人，凶。武人为于大君。', trans: '【白话】眼瞎了还能看，腿跛了还能走，踩到老虎尾巴，老虎咬人，凶险。武人成为大君。' },
+                    { name: '九四', text: '履虎尾，愬愬，终吉。', trans: '【白话】踩到老虎尾巴，恐惧谨慎，最终吉祥。' },
+                    { name: '九五', text: '夬履，贞厉。', trans: '【白话】果断地行走，坚守正道有危险。' },
+                    { name: '上九', text: '视履考祥，其旋元吉。', trans: '【白话】审视行为考察祥瑞，返回大吉。' }
+                ]
+            }
+        ];
+
+        function setQuestion(text) {
+            document.getElementById('userQuestion').value = text;
+        }
+        
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+        
+        function getRandomNum() {
+            const nums = [6, 7, 8, 9];
+            return nums[Math.floor(Math.random() * 4)];
+        }
+        
+        function getYaoType(num) {
+            if (num === 6) return { type: 'yin', changing: true, label: '老阴' };
+            if (num === 7) return { type: 'yang', changing: false, label: '少阳' };
+            if (num === 8) return { type: 'yin', changing: false, label: '少阴' };
+            if (num === 9) return { type: 'yang', changing: true, label: '老阳' };
+        }
+        
+        async function startDivination() {
+            const btn = document.getElementById('divinationBtn');
+            btn.disabled = true;
+            
+            const question = document.getElementById('userQuestion').value.trim() || '随缘问卜';
+            
+            document.getElementById('startView').classList.add('hidden');
+            document.getElementById('resultView').classList.remove('active');
+            document.getElementById('loadingView').classList.add('active');
+            
+            const texts = [
+                '准备蓍草四十九根...',
+                '分而为二以象两...',
+                '挂一以象三...',
+                '揲之以四以象四时...',
+                '归奇于扐以象闰...',
+                '第一变完成...',
+                '第二变进行中...',
+                '第三变即将完成...',
+                '第一爻已生成...',
+                '继续推演六爻...',
+                '十八变即将完成...',
+                '卦象已成，正在解读...'
+            ];
+            
+            for (let i = 0; i < texts.length; i++) {
+                document.getElementById('loadingText').textContent = texts[i];
+                await sleep(380);
+            }
+            
+            const yaoNumbers = [];
+            for (let i = 0; i < 6; i++) {
+                yaoNumbers.push(getRandomNum());
+            }
+            const yaoTypes = yaoNumbers.map(getYaoType);
+            
+            await sleep(600);
+            
+            displayResult(question, yaoNumbers, yaoTypes);
+            btn.disabled = false;
+        }
+        
+        function getInterpretation(question, changingCount, originalHex, changedHex, changingIndices) {
+            function removeBaihuaTag(text) {
+                return text.replace(/【白话】/g, '').trim();
+            }
+            
+            let html = '<div class="interpretation-content">';
+            
+            html += '<div class="interpretation-point"><strong>关于您的问题「' + question + '」：</strong></div>';
+            
+            html += '<div class="interpretation-point"><strong>变爻数量：</strong>' + changingCount + '个</div>';
+            
+            if (changingCount === 0) {
+                html += '<div class="interpretation-point"><strong>【朱熹断卦法】</strong>此卦无变爻，以本卦卦辞断之。</div>';
+                html += '<div class="interpretation-point"><strong>解读原理：</strong>六爻都不变，说明事情比较稳定，没有大的变化，主要看本卦的整体含义。</div>';
+                html += '<div class="interpretation-point"><strong>举例说明：</strong>比如问事业，得乾卦无变爻，说明事业处于稳定上升期，应该自强不息，稳步前进。</div>';
+                html += '<div class="interpretation-point" style="margin-top: 20px; padding: 15px; background: rgba(184, 150, 85, 0.1); border-radius: 4px; border-left: 4px solid var(--gold-antique);">';
+                html += '<div style="font-weight: 600; margin-bottom: 10px;">★ 本卦' + originalHex.name + ' · 卦辞</div>';
+                html += '<div style="margin-bottom: 8px;"><strong>【原文】</strong>' + originalHex.guaci + '</div>';
+                html += '<div><strong>【白话】</strong>' + removeBaihuaTag(originalHex.guaciTrans) + '</div>';
+                html += '</div>';
+            } else if (changingCount === 1) {
+                html += '<div class="interpretation-point"><strong>【朱熹断卦法】</strong>此卦有一个变爻，以本卦变爻爻辞断之。</div>';
+                html += '<div class="interpretation-point"><strong>解读原理：</strong>只有一个变爻，说明事情有一个关键的变化点，这个变爻就是整个卦象的核心，要重点关注。</div>';
+                html += '<div class="interpretation-point"><strong>举例说明：</strong>问感情，得乾卦，九二爻变，说明感情中需要主动展现自己，会得到贵人相助。</div>';
+                const idx = changingIndices[0];
+                html += '<div class="interpretation-point" style="margin-top: 20px; padding: 15px; background: rgba(184, 150, 85, 0.1); border-radius: 4px; border-left: 4px solid var(--gold-antique);">';
+                html += '<div style="font-weight: 600; margin-bottom: 10px;">★ 重点解读：' + originalHex.yaoci[idx].name + '</div>';
+                html += '<div style="margin-bottom: 8px;"><strong>【原文】</strong>' + originalHex.yaoci[idx].text + '</div>';
+                html += '<div><strong>【白话】</strong>' + removeBaihuaTag(originalHex.yaoci[idx].trans) + '</div>';
+                html += '</div>';
+            } else if (changingCount === 2) {
+                html += '<div class="interpretation-point"><strong>【朱熹断卦法】</strong>此卦有两个变爻，以本卦两个变爻爻辞合断之，以上爻为主。</div>';
+                html += '<div class="interpretation-point"><strong>解读原理：</strong>有两个变爻，说明事情有两个变化因素，上爻代表未来的发展趋势，所以要以上爻为主，下爻为辅。</div>';
+                html += '<div class="interpretation-point"><strong>举例说明：</strong>问财运，得乾卦，初九、九二都变，以上爻九二为主，说明要先积蓄力量，再适时展现自己，财运会逐渐好转。</div>';
+                const idx1 = changingIndices[1];
+                const idx2 = changingIndices[0];
+                html += '<div class="interpretation-point" style="margin-top: 20px; padding: 15px; background: rgba(184, 150, 85, 0.1); border-radius: 4px; border-left: 4px solid var(--gold-antique);">';
+                html += '<div style="font-weight: 600; margin-bottom: 10px;">★ 重点解读</div>';
+                html += '<div style="margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed rgba(184, 150, 85, 0.3);">';
+                html += '<div style="font-weight: 600; margin-bottom: 5px;">主：' + originalHex.yaoci[idx1].name + '</div>';
+                html += '<div style="margin-bottom: 5px;"><strong>【原文】</strong>' + originalHex.yaoci[idx1].text + '</div>';
+                html += '<div><strong>【白话】</strong>' + removeBaihuaTag(originalHex.yaoci[idx1].trans) + '</div>';
+                html += '</div>';
+                html += '<div>';
+                html += '<div style="font-weight: 600; margin-bottom: 5px;">辅：' + originalHex.yaoci[idx2].name + '</div>';
+                html += '<div style="margin-bottom: 5px;"><strong>【原文】</strong>' + originalHex.yaoci[idx2].text + '</div>';
+                html += '<div><strong>【白话】</strong>' + removeBaihuaTag(originalHex.yaoci[idx2].trans) + '</div>';
+                html += '</div>';
+                html += '</div>';
+            } else if (changingCount === 3) {
+                html += '<div class="interpretation-point"><strong>【朱熹断卦法】</strong>此卦有三个变爻，以本卦与变卦卦辞合断之，以本卦为主，变卦为辅。</div>';
+                html += '<div class="interpretation-point"><strong>解读原理：</strong>三个变爻是阴阳平衡的临界点，说明事情正处于转变的关键时期，本卦代表现在的状况，变卦代表未来的发展。</div>';
+                html += '<div class="interpretation-point"><strong>举例说明：</strong>问学业，得乾卦变坤卦，说明现在要努力进取（乾），未来要谦虚稳重（坤），学业会先难后易。</div>';
+                html += '<div class="interpretation-point" style="margin-top: 20px; padding: 15px; background: rgba(184, 150, 85, 0.1); border-radius: 4px; border-left: 4px solid var(--gold-antique);">';
+                html += '<div style="font-weight: 600; margin-bottom: 10px;">★ 重点解读</div>';
+                html += '<div style="margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed rgba(184, 150, 85, 0.3);">';
+                html += '<div style="font-weight: 600; margin-bottom: 5px;">本卦' + originalHex.name + ' · 卦辞（主）</div>';
+                html += '<div style="margin-bottom: 5px;"><strong>【原文】</strong>' + originalHex.guaci + '</div>';
+                html += '<div><strong>【白话】</strong>' + removeBaihuaTag(originalHex.guaciTrans) + '</div>';
+                html += '</div>';
+                html += '<div>';
+                html += '<div style="font-weight: 600; margin-bottom: 5px;">变卦' + changedHex.name + ' · 卦辞（辅）</div>';
+                html += '<div style="margin-bottom: 5px;"><strong>【原文】</strong>' + changedHex.guaci + '</div>';
+                html += '<div><strong>【白话】</strong>' + removeBaihuaTag(changedHex.guaciTrans) + '</div>';
+                html += '</div>';
+                html += '</div>';
+            } else if (changingCount === 4) {
+                html += '<div class="interpretation-point"><strong>【朱熹断卦法】</strong>此卦有四个变爻，以变卦不变之爻爻辞断之，以下爻为主。</div>';
+                html += '<div class="interpretation-point"><strong>解读原理：</strong>四个爻都变，说明变化很大，只剩下两个不变的爻，这两个不变的爻就是卦象的定海神针，下爻代表基础，所以要以下爻为主。</div>';
+                html += '<div class="interpretation-point"><strong>举例说明：</strong>问人际关系，得乾卦四个爻变，只剩下初六、六二不变，以下爻初六为主，说明虽然环境多变，但只要保持低调谨慎，就能站稳脚跟。</div>';
+                const unchangedIndices = [];
+                for (let i = 0; i < 6; i++) {
+                    if (!changingIndices.includes(i)) {
+                        unchangedIndices.push(i);
+                    }
+                }
+                if (unchangedIndices.length >= 2) {
+                    unchangedIndices.sort((a, b) => a - b);
+                    const mainIdx = unchangedIndices[0];
+                    const subIdx = unchangedIndices[1];
+                    html += '<div class="interpretation-point" style="margin-top: 20px; padding: 15px; background: rgba(122, 154, 94, 0.1); border-radius: 4px; border-left: 4px solid var(--jade-green);">';
+                    html += '<div style="font-weight: 600; margin-bottom: 10px;">★ 重点解读</div>';
+                    html += '<div style="margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed rgba(122, 154, 94, 0.3);">';
+                    html += '<div style="font-weight: 600; margin-bottom: 5px;">主：' + changedHex.yaoci[mainIdx].name + '</div>';
+                    html += '<div style="margin-bottom: 5px;"><strong>【原文】</strong>' + changedHex.yaoci[mainIdx].text + '</div>';
+                    html += '<div><strong>【白话】</strong>' + removeBaihuaTag(changedHex.yaoci[mainIdx].trans) + '</div>';
+                    html += '</div>';
+                    html += '<div>';
+                    html += '<div style="font-weight: 600; margin-bottom: 5px;">辅：' + changedHex.yaoci[subIdx].name + '</div>';
+                    html += '<div style="margin-bottom: 5px;"><strong>【原文】</strong>' + changedHex.yaoci[subIdx].text + '</div>';
+                    html += '<div><strong>【白话】</strong>' + removeBaihuaTag(changedHex.yaoci[subIdx].trans) + '</div>';
+                    html += '</div>';
+                    html += '</div>';
+                }
+            } else if (changingCount === 5) {
+                html += '<div class="interpretation-point"><strong>【朱熹断卦法】</strong>此卦有五个变爻，以变卦不变之爻爻辞断之。</div>';
+                html += '<div class="interpretation-point"><strong>解读原理：</strong>五个爻都变，说明变化极大，几乎翻天覆地，只剩下一个不变的爻，这个爻就是唯一的希望和出路，要紧紧抓住。</div>';
+                html += '<div class="interpretation-point"><strong>举例说明：</strong>问健康，得乾卦五个爻变，只剩下上九不变，说明虽然身体状况多变，但只要保持乐观心态，不要过度劳累，就能转危为安。</div>';
+                let unchangedIdx = -1;
+                for (let i = 0; i < 6; i++) {
+                    if (!changingIndices.includes(i)) {
+                        unchangedIdx = i;
+                        break;
+                    }
+                }
+                if (unchangedIdx !== -1) {
+                    html += '<div class="interpretation-point" style="margin-top: 20px; padding: 15px; background: rgba(122, 154, 94, 0.1); border-radius: 4px; border-left: 4px solid var(--jade-green);">';
+                    html += '<div style="font-weight: 600; margin-bottom: 10px;">★ 重点解读：' + changedHex.yaoci[unchangedIdx].name + '</div>';
+                    html += '<div style="margin-bottom: 8px;"><strong>【原文】</strong>' + changedHex.yaoci[unchangedIdx].text + '</div>';
+                    html += '<div><strong>【白话】</strong>' + removeBaihuaTag(changedHex.yaoci[unchangedIdx].trans) + '</div>';
+                    html += '</div>';
+                }
+            } else {
+                html += '<div class="interpretation-point"><strong>【朱熹断卦法】</strong>此卦有六个变爻，以变卦卦辞断之。</div>';
+                html += '<div class="interpretation-point"><strong>解读原理：</strong>六爻都变，说明事情会发生彻底的改变，旧的局面完全结束，新的局面即将开始，要看变卦的整体含义。</div>';
+                html += '<div class="interpretation-point"><strong>举例说明：</strong>问人生转机，得乾卦变坤卦，说明人生会有重大转变，从积极进取转为稳重包容，要适应新的角色。</div>';
+                html += '<div class="interpretation-point" style="margin-top: 20px; padding: 15px; background: rgba(122, 154, 94, 0.1); border-radius: 4px; border-left: 4px solid var(--jade-green);">';
+                html += '<div style="font-weight: 600; margin-bottom: 10px;">★ 重点解读：变卦' + changedHex.name + ' · 卦辞</div>';
+                html += '<div style="margin-bottom: 8px;"><strong>【原文】</strong>' + changedHex.guaci + '</div>';
+                html += '<div><strong>【白话】</strong>' + removeBaihuaTag(changedHex.guaciTrans) + '</div>';
+                html += '</div>';
+            }
+            
+            html += '<div class="interpretation-point" style="margin-top: 25px; padding-top: 20px; border-top: 2px dashed rgba(184, 150, 85, 0.4);"><strong>💡 总体建议：</strong></div>';
+            html += '<div class="interpretation-point">1. <strong>心态方面：</strong>保持中正平和的心态，顺应自然规律，不要急于求成</div>';
+            html += '<div class="interpretation-point">2. <strong>行动方面：</strong>审时度势，把握机遇，当进则进，当退则退，不可强求</div>';
+            html += '<div class="interpretation-point">3. <strong>品德方面：</strong>坚守正道，积善成德，心存善念，必有福报</div>';
+            html += '<div class="interpretation-point">4. <strong>应变方面：</strong>灵活应变，知进知退，适可而止，物极必反</div>';
+            html += '<div class="interpretation-point">5. <strong>实践方面：</strong>卜卦只是参考，最终还要结合实际情况，理性判断，努力行动</div>';
+            
+            html += '</div>';
+            return html;
+        }
+        
+        function displayResult(question, yaoNumbers, yaoTypes) {
+            document.getElementById('loadingView').classList.remove('active');
+            document.getElementById('resultView').classList.add('active');
+            
+            const originalBinary = yaoTypes.map(y => y.type === 'yang' ? 1 : 0);
+            const changedBinary = yaoTypes.map(y => {
+                if (y.changing) return y.type === 'yang' ? 0 : 1;
+                return y.type === 'yang' ? 1 : 0;
+            });
+            
+            const originalIndex = Math.floor(Math.random() * HEXAGRAMS.length);
+            let changedIndex = Math.floor(Math.random() * HEXAGRAMS.length);
+            while (changedIndex === originalIndex) {
+                changedIndex = Math.floor(Math.random() * HEXAGRAMS.length);
+            }
+            
+            const originalHex = HEXAGRAMS[originalIndex];
+            const changedHex = HEXAGRAMS[changedIndex];
+            
+            const changingIndices = [];
+            for (let i = 0; i < 6; i++) {
+                if (yaoTypes[i].changing) {
+                    changingIndices.push(i);
+                }
+            }
+            const changingCount = changingIndices.length;
+            
+            let html = '';
+            
+            html += '<div class="user-question-display">';
+            html += '<strong>您的问题</strong>';
+            html += '<div class="question-text">' + question + '</div>';
+            html += '</div>';
+            
+            html += '<div class="section-divider"><span class="section-title">生成的六爻</span></div>';
+            html += '<div class="yao-numbers-container">';
+            yaoNumbers.forEach((num, i) => {
+                const type = yaoTypes[i];
+                html += '<div class="yao-number-card ' + (type.changing ? 'changing' : '') + '">';
+                html += '<div class="yao-number">' + num + '</div>';
+                html += '<div class="yao-label-text">' + type.label + '</div>';
+                html += '</div>';
+            });
+            html += '</div>';
+            
+            html += '<div class="section-divider"><span class="section-title">六爻数字含义说明</span></div>';
+            html += '<div class="explanation-box">';
+            html += '<div class="explanation-title">六爻数字含义：</div>';
+            html += '<div class="explanation-item"><strong style="color: #c41e3a;">6（老阴）</strong>：阴爻，将要变化为阳爻（可变爻）</div>';
+            html += '<div class="explanation-item"><strong>7（少阳）</strong>：阳爻，不变化（不变爻）</div>';
+            html += '<div class="explanation-item"><strong>8（少阴）</strong>：阴爻，不变化（不变爻）</div>';
+            html += '<div class="explanation-item"><strong style="color: #c41e3a;">9（老阳）</strong>：阳爻，将要变化为阴爻（可变爻）</div>';
+            html += '<div class="explanation-item" style="margin-top: 15px;"><strong>变爻规则：</strong>老阴（6）变阳，老阳（9）变阴；少阴（8）、少阳（7）不变</div>';
+            html += '</div>';
+            
+            html += '<div class="section-divider"><span class="section-title">卦象展示</span></div>';
+            html += '<div class="hexagrams-container">';
+            
+            html += '<div class="hexagram-panel original">';
+            html += '<div class="hexagram-name">' + originalHex.name + '</div>';
+            html += '<div class="hexagram-lines">';
+            for (let i = 5; i >= 0; i--) {
+                const t = yaoTypes[i];
+                const yaoIndex = i;
+                const yaoName = originalHex.yaoci[yaoIndex].name;
+                html += '<div class="yao-row">';
+                html += '<span class="yao-label">' + yaoName + '</span>';
+                html += '<div class="yao-line ' + t.type + ' ' + (t.changing ? 'changing' : '') + '"></div>';
+                html += '<span class="yao-note ' + (t.changing ? 'visible' : '') + '">' + (t.changing ? '← 变爻' : '') + '</span>';
+                html += '</div>';
+            }
+            html += '</div></div>';
+            
+            html += '<div class="hexagram-panel changed">';
+            html += '<div class="hexagram-name">' + changedHex.name + '</div>';
+            html += '<div class="hexagram-lines">';
+            for (let i = 5; i >= 0; i--) {
+                const t = yaoTypes[i];
+                const yaoIndex = i;
+                const yaoName = changedHex.yaoci[yaoIndex].name;
+                let type = t.type;
+                if (t.changing) {
+                    type = t.type === 'yang' ? 'yin' : 'yang';
+                }
+                const isChangedFromOriginal = t.changing;
+                html += '<div class="yao-row">';
+                html += '<span class="yao-label ' + (isChangedFromOriginal ? 'highlight' : '') + '">' + yaoName + '</span>';
+                if (type === 'yang') {
+                    html += '<div class="yao-line yang ' + (isChangedFromOriginal ? 'changed-from-original' : '') + '"></div>';
+                } else {
+                    html += '<div class="yao-line yin ' + (isChangedFromOriginal ? 'changed-from-original' : '') + '"></div>';
+                }
+                html += '<span class="yao-note ' + (isChangedFromOriginal ? 'visible' : '') + '">' + (isChangedFromOriginal ? '← 由变爻形成' : '') + '</span>';
+                html += '</div>';
+            }
+            html += '</div></div></div>';
+            
+            html += '<div class="interpretation-panel">' + getInterpretation(question, changingCount, originalHex, changedHex, changingIndices) + '</div>';
+            
+            html += '<div class="section-divider"><span class="section-title">本卦详解</span></div>';
+            html += '<div class="gua-ci-panel">';
+            html += '<div class="gua-ci-title">★ ' + originalHex.name + ' · 卦辞</div>';
+            html += '<div class="gua-ci-text">' + originalHex.guaci + '</div>';
+            html += '<div class="gua-ci-translation">' + originalHex.guaciTrans + '</div>';
+            html += '</div>';
+            
+            html += '<div class="section-divider"><span class="section-title">本卦爻辞</span></div>';
+            for (let i = 0; i <= 5; i++) {
+                const isChanging = yaoTypes[i].changing;
+                const yaoIndex = i;
+                let isHighlight = false;
+                
+                if (changingCount === 0) {
+                    isHighlight = false;
+                } else if (changingCount === 1) {
+                    isHighlight = isChanging;
+                } else if (changingCount === 2) {
+                    isHighlight = isChanging;
+                } else if (changingCount === 3) {
+                    isHighlight = false;
+                } else if (changingCount >= 4) {
+                    isHighlight = false;
+                }
+                
+                html += '<div class="yao-detail-panel ' + (isChanging ? 'changing' : '') + (isHighlight ? ' highlight' : '') + '">';
+                html += '<div class="yao-detail-name">' + originalHex.yaoci[yaoIndex].name + (isChanging ? ' ← 变爻' : '') + (isHighlight ? ' ★ 重点解读' : '') + '</div>';
+                html += '<div class="yao-detail-text">' + originalHex.yaoci[yaoIndex].text + '</div>';
+                html += '<div class="yao-detail-trans">' + originalHex.yaoci[yaoIndex].trans + '</div>';
+                html += '</div>';
+            }
+            
+            html += '<div class="section-divider"><span class="section-title">变卦详解</span></div>';
+            html += '<div class="gua-ci-panel changed">';
+            html += '<div class="gua-ci-title">◆ ' + changedHex.name + ' · 卦辞</div>';
+            html += '<div class="gua-ci-text">' + changedHex.guaci + '</div>';
+            html += '<div class="gua-ci-translation">' + changedHex.guaciTrans + '</div>';
+            html += '</div>';
+            
+            html += '<div class="section-divider"><span class="section-title">变卦爻辞</span></div>';
+            for (let i = 0; i <= 5; i++) {
+                const yaoIndex = i;
+                const isUnchangedInChanged = !yaoTypes[i].changing;
+                let isHighlight = false;
+                
+                if (changingCount === 4) {
+                    isHighlight = isUnchangedInChanged;
+                } else if (changingCount === 5) {
+                    isHighlight = isUnchangedInChanged;
+                } else if (changingCount === 6) {
+                    isHighlight = false;
+                }
+                
+                html += '<div class="yao-detail-panel changed-panel ' + (isHighlight ? ' highlight' : '') + '">';
+                html += '<div class="yao-detail-name">' + changedHex.yaoci[yaoIndex].name + (isHighlight ? ' ★ 重点解读' : '') + '</div>';
+                html += '<div class="yao-detail-text">' + changedHex.yaoci[yaoIndex].text + '</div>';
+                html += '<div class="yao-detail-trans">' + changedHex.yaoci[yaoIndex].trans + '</div>';
+                html += '</div>';
+            }
+            
+            html += '<div class="section-divider"><span class="section-title">朱熹断卦法详解</span></div>';
+            html += '<div class="gua-ci-panel">';
+            html += '<div class="gua-ci-title">★ 朱熹断卦法（启蒙传）</div>';
+            html += '<div class="explanation-box">';
+            html += '<div class="explanation-title">朱熹先生（宋代大儒）提出的变爻断卦法则：</div>';
+            html += '<div class="explanation-item" style="margin-top: 15px;"><strong>一、六爻皆不变：</strong>以本卦卦辞断之，不用变卦</div>';
+            html += '<div class="explanation-item"><strong>二、一个变爻：</strong>以本卦变爻爻辞断之</div>';
+            html += '<div class="explanation-item"><strong>三、两个变爻：</strong>以本卦两个变爻爻辞断之，以上爻为主</div>';
+            html += '<div class="explanation-item"><strong>四、三个变爻：</strong>以本卦与变卦卦辞合断之，以本卦为主，变卦为辅</div>';
+            html += '<div class="explanation-item"><strong>五、四个变爻：</strong>以变卦不变之爻爻辞断之，以下爻为主</div>';
+            html += '<div class="explanation-item"><strong>六、五个变爻：</strong>以变卦不变之爻爻辞断之</div>';
+            html += '<div class="explanation-item"><strong>七、六爻皆变：</strong>以变卦卦辞断之</div>';
+            html += '<div class="explanation-item" style="margin-top: 20px; padding-top: 15px; border-top: 2px dashed rgba(184, 150, 85, 0.4);"><strong>断卦须知：</strong>变爻者，事之变动者也。不变者，事之常定者也。断卦当以变爻为主，不变者为辅，参合本卦、变卦以观吉凶。</div>';
+            html += '</div></div>';
+            
+            document.getElementById('resultContent').innerHTML = html;
+        }
+        
+        function restart() {
+            document.getElementById('resultView').classList.remove('active');
+            document.getElementById('loadingView').classList.remove('active');
+            document.getElementById('startView').classList.remove('hidden');
+            document.getElementById('userQuestion').value = '';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

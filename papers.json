@@ -1,0 +1,476 @@
+{
+  "papers": {
+    "2026-02-13": [
+      {
+        "id": "oai:arXiv.org:2602.11478v1",
+        "title": "Defining causal mechanism in dual process theory and two types of feedback control",
+        "authors": "Yoshiyuki Ohmura, Yasuo Kuniyoshi",
+        "journal": "arXiv",
+        "abstract": "arXiv:2602.11478v1 Announce Type: new \nAbstract: Mental events are considered to supervene on physical events. A supervenient event does not change without a corresponding change in the underlying subvenient physical events. Since wholes and their parts exhibit the same supervenience-subvenience relations, inter-level causation has been expected to serve as a model for mental causation. We proposed an inter-level causation mechanism to construct a model of consciousness and an agent's self-determination. However, a significant gap exists between this mechanism and cognitive functions. Here, we demonstrate how to integrate the inter-level causation mechanism with the widely known dual-process theories. We assume that the supervenience level is composed of multiple supervenient functions (i.e., neural networks), and we argue that inter-level causation can be achieved by controlling the feedback error defined through changing algebraic expressions combining these functions. Using inter-level causation allows for a dual laws model in which each level possesses its own distinct dynamics. In this framework, the feedback error is determined independently by two processes: (1) the selection of equations combining supervenient functions, and (2) the negative feedback error reduction to satisfy the equations through adjustments of neurons and synapses. We interpret these two independent feedback controls as Type 1 and Type 2 processes in the dual process theories. As a result, theories of consciousness, agency, and dual process theory are unified into a single framework, and the characteristic features of Type 1 and Type 2 processes are naturally derived.",
+        "link": "https://arxiv.org/abs/2602.11478",
+        "pdf": "https://arxiv.org/pdf/2602.11478",
+        "category": "neuroscience",
+        "pub_date": "2026-02-13",
+        "source": "arxiv"
+      },
+      {
+        "id": "oai:arXiv.org:2602.11632v1",
+        "title": "CL API: Real-Time Closed-Loop Interactions with Biological Neural Networks",
+        "authors": "David Hogan, Andrew Doherty, Boon Kien Khoo, Johnson Zhou, Richard Salib, James Stewart, Kiaran Lawson, Alon Loeffler, Brett Kagan",
+        "journal": "arXiv",
+        "abstract": "arXiv:2602.11632v1 Announce Type: new \nAbstract: Biological neural networks (BNNs) are increasingly explored for their rich dynamics, parallelism, and adaptive behavior. Beyond understanding their function as a scientific endeavour, a key focus has been using these biological systems as a novel computing substrate. However, BNNs can only function as reliable information-processing systems if inputs are delivered in a temporally and structurally consistent manner. In practice, this requires stimulation with precisely controlled structure, microsecond-scale timing, multi-channel synchronization, and the ability to observe and respond to neural activity in real-time. Existing approaches to interacting with BNNs face a fundamental trade-off: they either depend on low-level hardware mechanisms, imposing prohibitive complexity for rapid iteration, or they sacrifice temporal and structural control, undermining consistency and reproducibility - particularly in closed-loop experiments. The Cortical Labs Application Programming Interface (CL API) enables real-time, sub-millisecond closed-loop interactions with BNNs. Taking a contract-based API design approach, the CL API provides users with precise stimulation semantics, transactional admission, deterministic ordering, and explicit synchronization guarantees. This contract is presented through a declarative Python interface, enabling non-expert programmers to express complex stimulation and closed-loop behavior without managing low-level scheduling or hardware details. Ultimately, the CL API provides an accessible and reproducible foundation for real-time experimentation with BNNs, supporting both fundamental biological research and emerging neurocomputing applications.",
+        "link": "https://arxiv.org/abs/2602.11632",
+        "pdf": "https://arxiv.org/pdf/2602.11632",
+        "category": "neuroscience",
+        "pub_date": "2026-02-13",
+        "source": "arxiv"
+      },
+      {
+        "id": "oai:arXiv.org:2602.11956v1",
+        "title": "TAVAE: A VAE with Adaptable Priors Explains Contextual Modulation in the Visual Cortex",
+        "authors": "Bal\\'azs Mesz\\'ena, Keith T. Murray, Julien Corbo, O. Batuhan Erkat, M\\'arton A. Hajnal, Pierre-Olivier Polack, Gerg\\H{o} Orb\\'an",
+        "journal": "arXiv",
+        "abstract": "arXiv:2602.11956v1 Announce Type: new \nAbstract: The brain interprets visual information through learned regularities, a computation formalized as probabilistic inference under a prior. The visual cortex establishes priors for this inference, some delivered through established top-down connections that inform low-level cortices about statistics represented at higher levels in the cortical hierarchy. While evidence shows that adaptation leads to priors reflecting the structure of natural images, it remains unclear whether similar priors can be flexibly acquired when learning a specific task. To investigate this, we built a generative model of V1 optimized for a simple discrimination task and analyzed it together with large-scale recordings from mice performing an analogous task. In line with recent approaches, we assumed that neuronal activity in V1 corresponds to latent posteriors in the generative model, enabling investigation of task-related priors in neuronal responses. To obtain a flexible test bed, we extended the VAE formalism so that a task can be acquired efficiently by reusing previously learned representations. Task-specific priors learned by this Task-Amortized VAE were used to investigate biases in mice and model when presenting stimuli that violated trained task statistics. Mismatch between learned task statistics and incoming sensory evidence produced signatures of uncertainty in stimulus category in the TAVAE posterior, reflecting properties of bimodal response profiles in V1 recordings. The task-optimized generative model accounted for key characteristics of V1 population activity, including within-day updates to population responses. Our results confirm that flexible task-specific contextual priors can be learned on demand by the visual system and deployed as early as the entry level of visual cortex.",
+        "link": "https://arxiv.org/abs/2602.11956",
+        "pdf": "https://arxiv.org/pdf/2602.11956",
+        "category": "neuroscience",
+        "pub_date": "2026-02-13",
+        "source": "arxiv"
+      },
+      {
+        "id": "oai:arXiv.org:2602.11206v1",
+        "title": "UltraLIF: Fully Differentiable Spiking Neural Networks via Ultradiscretization and Max-Plus Algebra",
+        "authors": "Jose Marie Antonio Mi\\~noza",
+        "journal": "arXiv",
+        "abstract": "arXiv:2602.11206v1 Announce Type: cross \nAbstract: Spiking Neural Networks (SNNs) offer energy-efficient, biologically plausible computation but suffer from non-differentiable spike generation, necessitating reliance on heuristic surrogate gradients. This paper introduces UltraLIF, a principled framework that replaces surrogate gradients with ultradiscretization, a mathematical formalism from tropical geometry providing continuous relaxations of discrete dynamics. The central insight is that the max-plus semiring underlying ultradiscretization naturally models neural threshold dynamics: the log-sum-exp function serves as a differentiable soft-maximum that converges to hard thresholding as a learnable temperature parameter $\\eps \\to 0$. Two neuron models are derived from distinct dynamical systems: UltraLIF from the LIF ordinary differential equation (temporal dynamics) and UltraDLIF from the diffusion equation modeling gap junction coupling across neuronal populations (spatial dynamics). Both yield fully differentiable SNNs trainable via standard backpropagation with no forward-backward mismatch. Theoretical analysis establishes pointwise convergence to classical LIF dynamics with quantitative error bounds and bounded non-vanishing gradients. Experiments on six benchmarks spanning static images, neuromorphic vision, and audio demonstrate improvements over surrogate gradient baselines, with gains most pronounced in single-timestep ($T{=}1$) settings on neuromorphic and temporal datasets. An optional sparsity penalty enables significant energy reduction while maintaining competitive accuracy.",
+        "link": "https://arxiv.org/abs/2602.11206",
+        "pdf": "https://arxiv.org/pdf/2602.11206",
+        "category": "neuroscience",
+        "pub_date": "2026-02-13",
+        "source": "arxiv"
+      },
+      {
+        "id": "oai:arXiv.org:2602.11234v1",
+        "title": "Learning Glioblastoma Tumor Heterogeneity Using Brain Inspired Topological Neural Networks",
+        "authors": "Ankita Paul, Wenyi Wang",
+        "journal": "arXiv",
+        "abstract": "arXiv:2602.11234v1 Announce Type: cross \nAbstract: Accurate prognosis for Glioblastoma (GBM) using deep learning (DL) is hindered by extreme spatial and structural heterogeneity. Moreover, inconsistent MRI acquisition protocols across institutions hinder generalizability of models. Conventional transformer and DL pipelines often fail to capture the multi-scale morphological diversity such as fragmented necrotic cores, infiltrating margins, and disjoint enhancing components leading to scanner-specific artifacts and poor cross-site prognosis. We propose TopoGBM, a learning framework designed to capture heterogeneity-preserved, scanner-robust representations from multi-parametric 3D MRI. Central to our approach is a 3D convolutional autoencoder regularized by a topological regularization that preserves the complex, non-Euclidean invariants of the tumor's manifold within a compressed latent space. By enforcing these topological priors, TopoGBM explicitly models the high-variance structural signatures characteristic of aggressive GBM. Evaluated across heterogeneous cohorts (UPENN, UCSF, RHUH) and external validation on TCGA, TopoGBM achieves better performance (C-index 0.67 test, 0.58 validation), outperforming baselines that degrade under domain shift. Mechanistic interpretability analysis reveals that reconstruction residuals are highly localized to pathologically heterogeneous zones, with tumor-restricted and healthy tissue error significantly low (Test: 0.03, Validation: 0.09). Furthermore, occlusion-based attribution localizes approximately 50% of the prognostic signal to the tumor and the diverse peritumoral microenvironment advocating clinical reliability of the unsupervised learning method. Our findings demonstrate that incorporating topological priors enables the learning of morphology-faithful embeddings that capture tumor heterogeneity while maintaining cross-institutional robustness.",
+        "link": "https://arxiv.org/abs/2602.11234",
+        "pdf": "https://arxiv.org/pdf/2602.11234",
+        "category": "neuroscience",
+        "pub_date": "2026-02-13",
+        "source": "arxiv"
+      },
+      {
+        "id": "oai:arXiv.org:2409.17525v3",
+        "title": "When a Man Says He Is Pregnant: Event-related Potential Evidence for a Rational Account of Speaker-contextualized Language Comprehension",
+        "authors": "Hanlin Wu, Zhenguang G. Cai",
+        "journal": "arXiv",
+        "abstract": "arXiv:2409.17525v3 Announce Type: replace \nAbstract: Spoken language is often, if not always, understood in a context formed by the identity of the speaker. For example, we can easily make sense of an utterance such as \"I'm going to have a manicure this weekend\" or \"The first time I got pregnant I had a hard time\" when spoken by a woman, but it would be harder to understand when it is spoken by a man. Previous ERP studies have shown mixed results regarding the neurophysiological responses to such speaker-content mismatches, with some reporting an N400 effect and others a P600 effect. In an EEG experiment involving 64 participants, we used social and biological mismatches as test cases to demonstrate how these distinct ERP patterns reflect different aspects of rational inference. We showed that when the mismatch involves social stereotypes (e.g., men getting a manicure), listeners can arrive at a \"literal\" interpretation by integrating the content with their social knowledge, though this integration requires additional effort due to stereotype violations-resulting in an N400 effect. In contrast, when the mismatch involves biological knowledge (e.g., men getting pregnant), a \"literal\" interpretation becomes highly implausible or impossible, leading listeners to treat the input as potentially containing errors and engage in correction processes-resulting in a P600 effect. Supporting this rational inference framework, we found that the social N400 effect decreased as a function of the listener's personality trait of openness (as more open-minded individuals maintain more flexible social expectations), while the biological P600 effect remained robust (as biological constraints are recognized regardless of individual personalities). Our findings help to reconcile empirical inconsistencies and reveal how rational inference shapes speaker-contextualized language comprehension.",
+        "link": "https://arxiv.org/abs/2409.17525",
+        "pdf": "https://arxiv.org/pdf/2409.17525",
+        "category": "neuroscience",
+        "pub_date": "2026-02-13",
+        "source": "arxiv"
+      },
+      {
+        "id": "oai:arXiv.org:2501.03247v3",
+        "title": "A sub-Riemannian model of neural states in the primary motor cortex",
+        "authors": "Caterina Mazzetti, Jawad Ali, Alessandro Sarti, Giovanna Citti",
+        "journal": "arXiv",
+        "abstract": "arXiv:2501.03247v3 Announce Type: replace \nAbstract: We develop a neurogeometric model for the arm area of motor cortex, which encodes complex motor primitives, ranging from simple movement features like movement direction, to short hand trajectories, termed fragments, and ultimately to more complex patterns known as neural states (Georgopoulos, Hatsopoulos, Kadmon-Harpaz et al). Based on the sub-riemannian framework introduced in 2023, we model the space of fragments as a set of short curves defined by kinematic parameters. We then introduce a geometric kernel that serves as a model for cortical connectivity and use it in a differential equation to describe cortical activity. By applying a grouping algorithm to this cortical activity model, we successfully recover the neural states observed in Kadmon-Harpaz et al, which were based on measured cortical activity. This confirms that the choice of kinematic variables and the distance metric used here are sufficient to explain the phenomena of neural state formation. The modularity of our model reflects the brain's hierarchical structure, where initial groupings in the kinematic space $\\mathcal{M}$ lead to more abstract representations. This approach mimics how the brain processes stimuli at different scales, extracting both local and global properties.",
+        "link": "https://arxiv.org/abs/2501.03247",
+        "pdf": "https://arxiv.org/pdf/2501.03247",
+        "category": "neuroscience",
+        "pub_date": "2026-02-13",
+        "source": "arxiv"
+      },
+      {
+        "id": "oai:arXiv.org:2506.18314v2",
+        "title": "BrainSymphony: A parameter-efficient multimodal foundation model for brain dynamics with limited data",
+        "authors": "Moein Khajehnejad, Forough Habibollahi, Devon Stoliker, Adeel Razi",
+        "journal": "arXiv",
+        "abstract": "arXiv:2506.18314v2 Announce Type: replace-cross \nAbstract: Foundation models are transforming neuroscience but are often prohibitively large, data-hungry, and difficult to deploy. Here, we introduce BrainSymphony, a lightweight and parameter-efficient foundation model with plug-and-play integration of fMRI time series and diffusion-derived structural connectivity, allowing unimodal or multimodal training and deployment without architectural changes while requiring substantially less data compared to the state-of-the-art. The model processes fMRI time series through parallel spatial and temporal transformer streams, distilled into compact embeddings by a Perceiver module, while a novel signed graph transformer encodes anatomical connectivity from diffusion MRI. These complementary representations are then combined through an adaptive fusion mechanism. Despite its compact design, BrainSymphony consistently outperforms larger models on benchmarks spanning prediction, classification, and unsupervised network discovery. Highlighting the model's generalizability and interpretability, attention maps reveal drug-induced context-dependent reorganization of cortical hierarchies in an independent psilocybin neuroimaging dataset. BrainSymphony delivers accessible, interpretable, and clinically meaningful results and demonstrates that architecturally informed, multimodal models can surpass much larger counterparts and advance applications of AI in neuroscience.",
+        "link": "https://arxiv.org/abs/2506.18314",
+        "pdf": "https://arxiv.org/pdf/2506.18314",
+        "category": "neuroscience",
+        "pub_date": "2026-02-13",
+        "source": "arxiv"
+      }
+    ],
+    "2026 Feb 9": [
+      {
+        "id": "41685269",
+        "title": "Validation of a Traumatic Brain Injury Remediation Programme for Chronic Schizophrenia.",
+        "authors": "Mishra SA, Mishra DK",
+        "journal": "Annals of neurosciences",
+        "abstract": "",
+        "link": "https://pubmed.ncbi.nlm.nih.gov/41685269/",
+        "pdf": "",
+        "category": "psychology",
+        "pub_date": "2026 Feb 9",
+        "source": "pubmed"
+      },
+      {
+        "id": "41685269",
+        "title": "Validation of a Traumatic Brain Injury Remediation Programme for Chronic Schizophrenia.",
+        "authors": "Mishra SA, Mishra DK",
+        "journal": "Annals of neurosciences",
+        "abstract": "",
+        "link": "https://pubmed.ncbi.nlm.nih.gov/41685269/",
+        "pdf": "",
+        "category": "neuroscience",
+        "pub_date": "2026 Feb 9",
+        "source": "pubmed"
+      }
+    ],
+    "2026 Feb 13": [
+      {
+        "id": "41686468",
+        "title": "Leaders in the History of Clinical Child and Adolescent Psychology Past Presidents Series: Elizabeth McCauley (2007).",
+        "authors": "Salazar GC, Warren JS",
+        "journal": "Journal of clinical child and adolescent psychology : the official journal for the Society of Clinical Child and Adolescent Psychology, American Psychological Association, Division 53",
+        "abstract": "",
+        "link": "https://pubmed.ncbi.nlm.nih.gov/41686468/",
+        "pdf": "",
+        "category": "psychology",
+        "pub_date": "2026 Feb 13",
+        "source": "pubmed"
+      },
+      {
+        "id": "41686160",
+        "title": "Leaders in the History of Clinical Child and Adolescent Psychology Past Presidents Series: Joan Asarnow (2014).",
+        "authors": "Velotta S, Bazen C, Cannon B, Hagler M",
+        "journal": "Journal of clinical child and adolescent psychology : the official journal for the Society of Clinical Child and Adolescent Psychology, American Psychological Association, Division 53",
+        "abstract": "",
+        "link": "https://pubmed.ncbi.nlm.nih.gov/41686160/",
+        "pdf": "",
+        "category": "psychology",
+        "pub_date": "2026 Feb 13",
+        "source": "pubmed"
+      },
+      {
+        "id": "41686151",
+        "title": "Leaders in the History of Clinical Child and Adolescent Psychology Past Presidents Series: Benjamin B. Lahey (2004).",
+        "authors": "Paek H, Silver S, Amaro CM",
+        "journal": "Journal of clinical child and adolescent psychology : the official journal for the Society of Clinical Child and Adolescent Psychology, American Psychological Association, Division 53",
+        "abstract": "",
+        "link": "https://pubmed.ncbi.nlm.nih.gov/41686151/",
+        "pdf": "",
+        "category": "psychology",
+        "pub_date": "2026 Feb 13",
+        "source": "pubmed"
+      },
+      {
+        "id": "41686138",
+        "title": "Leaders in the History of Clinical Child and Adolescent Psychology Past Presidents Series: Anne Marie Albano (2011).",
+        "authors": "McElveen S, Yancey T, Hagler M",
+        "journal": "Journal of clinical child and adolescent psychology : the official journal for the Society of Clinical Child and Adolescent Psychology, American Psychological Association, Division 53",
+        "abstract": "",
+        "link": "https://pubmed.ncbi.nlm.nih.gov/41686138/",
+        "pdf": "",
+        "category": "psychology",
+        "pub_date": "2026 Feb 13",
+        "source": "pubmed"
+      },
+      {
+        "id": "41685871",
+        "title": "Efficacy of botulinum toxin for poststroke lower limb: a systematic review and meta-analysis.",
+        "authors": "Fernandes CS, Lima AMN, Moreira MT, Sousa SS, Ferreira MS",
+        "journal": "Clinical rehabilitation",
+        "abstract": "",
+        "link": "https://pubmed.ncbi.nlm.nih.gov/41685871/",
+        "pdf": "",
+        "category": "psychology",
+        "pub_date": "2026 Feb 13",
+        "source": "pubmed"
+      },
+      {
+        "id": "41685808",
+        "title": "Chemical processes of alcohol consumption and social behavior pattern of alcoholics.",
+        "authors": "Itoje-Akpokiniovo LO, Irogbo PU, Gaaz TS, Enoch O O, Akpo MO, Edo GI, Yousif E, Owheruo JO, Oghroro EEA, Igbuku UA, Essaghah AEA, Ahmed DS, Aliyu MR, Umar H",
+        "journal": "Journal of ethnicity in substance abuse",
+        "abstract": "",
+        "link": "https://pubmed.ncbi.nlm.nih.gov/41685808/",
+        "pdf": "",
+        "category": "psychology",
+        "pub_date": "2026 Feb 13",
+        "source": "pubmed"
+      },
+      {
+        "id": "41685673",
+        "title": "Beyond the 3 + 1Cs: Exploring the coach-athlete relationship in South African women's rugby.",
+        "authors": "Solomons J, Bekker S, Groom R, Kraak W",
+        "journal": "Journal of sports sciences",
+        "abstract": "",
+        "link": "https://pubmed.ncbi.nlm.nih.gov/41685673/",
+        "pdf": "",
+        "category": "psychology",
+        "pub_date": "2026 Feb 13",
+        "source": "pubmed"
+      },
+      {
+        "id": "41685664",
+        "title": "Auto-photovoice: A reflexive extension of photovoice methodology and its practice in a COVID-quarantined community psychology course.",
+        "authors": "Mankowski ES, Bernard L, Brott H, Hachem ZA, Lipman A, Petit B, Snoeyink MJ",
+        "journal": "American journal of community psychology",
+        "abstract": "",
+        "link": "https://pubmed.ncbi.nlm.nih.gov/41685664/",
+        "pdf": "",
+        "category": "psychology",
+        "pub_date": "2026 Feb 13",
+        "source": "pubmed"
+      },
+      {
+        "id": "41686387",
+        "title": "Neural Vision Restoration in Ophthalmology.",
+        "authors": "Shah J, Pathuri S, Ong J, Greenbaum R, Melkumyan N, Lee R, Rezaei K, Parsons AD, Zheng J, Golnik K, Lee AG",
+        "journal": "Annals of biomedical engineering",
+        "abstract": "",
+        "link": "https://pubmed.ncbi.nlm.nih.gov/41686387/",
+        "pdf": "",
+        "category": "neuroscience",
+        "pub_date": "2026 Feb 13",
+        "source": "pubmed"
+      },
+      {
+        "id": "41686288",
+        "title": "The equilibrium point hypothesis revisited: why threshold control does not explain human movement.",
+        "authors": "Mangalam M, Stergiou N",
+        "journal": "Experimental brain research",
+        "abstract": "",
+        "link": "https://pubmed.ncbi.nlm.nih.gov/41686288/",
+        "pdf": "",
+        "category": "neuroscience",
+        "pub_date": "2026 Feb 13",
+        "source": "pubmed"
+      },
+      {
+        "id": "41685808",
+        "title": "Chemical processes of alcohol consumption and social behavior pattern of alcoholics.",
+        "authors": "Itoje-Akpokiniovo LO, Irogbo PU, Gaaz TS, Enoch O O, Akpo MO, Edo GI, Yousif E, Owheruo JO, Oghroro EEA, Igbuku UA, Essaghah AEA, Ahmed DS, Aliyu MR, Umar H",
+        "journal": "Journal of ethnicity in substance abuse",
+        "abstract": "",
+        "link": "https://pubmed.ncbi.nlm.nih.gov/41685808/",
+        "pdf": "",
+        "category": "neuroscience",
+        "pub_date": "2026 Feb 13",
+        "source": "pubmed"
+      },
+      {
+        "id": "41684331",
+        "title": "Cell-Type-Specific Causal Inference Unveils Novel Targets for Parkinson's Disease.",
+        "authors": "Gu SC, Sun QY, Zhang W, Shen CY, Su H, Xie F, Yuan CX, Zhou ZD, Tan EK, Ye Q",
+        "journal": "Movement disorders : official journal of the Movement Disorder Society",
+        "abstract": "",
+        "link": "https://pubmed.ncbi.nlm.nih.gov/41684331/",
+        "pdf": "",
+        "category": "neuroscience",
+        "pub_date": "2026 Feb 13",
+        "source": "pubmed"
+      },
+      {
+        "id": "41687100",
+        "title": "Real-World Use of a Mental Health AI Companion: Multiple Methods Study.",
+        "authors": "Callahan C, Tanner L, Coe C, Davis M, Glover J, Bernstein E, Scranton K, Urruty K, Chester M, Kunkle S",
+        "journal": "JMIR formative research",
+        "abstract": "",
+        "link": "https://pubmed.ncbi.nlm.nih.gov/41687100/",
+        "pdf": "",
+        "category": "ai",
+        "pub_date": "2026 Feb 13",
+        "source": "pubmed"
+      },
+      {
+        "id": "41687005",
+        "title": "Overview of a User-Centered, Mixed-Methods Process for Designing Interconnected and Focused Mobile Applications on Patient Care Environment (InterFACE): Augmented-Reality Decision Support System for Pediatric Resuscitation.",
+        "authors": "Ehrler F, Rajic A, De Masi A, Olanka S, Generelli M, Davidson J, Lin Y, Kim K, Rebours PL, Ibrahim M, Duncan D, Kang R, Manzano S, Cheng A, Siebert JN",
+        "journal": "JMIR human factors",
+        "abstract": "",
+        "link": "https://pubmed.ncbi.nlm.nih.gov/41687005/",
+        "pdf": "",
+        "category": "ai",
+        "pub_date": "2026 Feb 13",
+        "source": "pubmed"
+      },
+      {
+        "id": "41686761",
+        "title": "Advancing glaucoma care: What's new in the 6th edition of the European Glaucoma Society guidelines.",
+        "authors": "Pazos M, Traverso CE, Viswanathan A, Azuara-Blanco A, Abegão Pinto L, Stalmans I",
+        "journal": "European journal of ophthalmology",
+        "abstract": "",
+        "link": "https://pubmed.ncbi.nlm.nih.gov/41686761/",
+        "pdf": "",
+        "category": "ai",
+        "pub_date": "2026 Feb 13",
+        "source": "pubmed"
+      },
+      {
+        "id": "41686530",
+        "title": "Patients Are Generally Supportive of Artificial Intelligence in Breast Imaging: A Multisite Survey of Breast Imaging Patients.",
+        "authors": "Grimm LJ, Dodelzon K, Bhole S, Edmonds CE, Mullen LA, Parikh JR, Daly CP, Epling JA, Christensen S, Dontchos BN",
+        "journal": "Journal of breast imaging",
+        "abstract": "",
+        "link": "https://pubmed.ncbi.nlm.nih.gov/41686530/",
+        "pdf": "",
+        "category": "ai",
+        "pub_date": "2026 Feb 13",
+        "source": "pubmed"
+      },
+      {
+        "id": "41686425",
+        "title": "State-of-the-Art Analytical Technologies for Detection of Food Adulteration: Advances, Validation, and Future Horizons.",
+        "authors": "Polu PR, Vyas M, Ravindra Babu M",
+        "journal": "Critical reviews in analytical chemistry",
+        "abstract": "",
+        "link": "https://pubmed.ncbi.nlm.nih.gov/41686425/",
+        "pdf": "",
+        "category": "ai",
+        "pub_date": "2026 Feb 13",
+        "source": "pubmed"
+      },
+      {
+        "id": "41686396",
+        "title": "Whole-body magnetic resonance imaging in rheumatology: advancements, key applications and future perspectives.",
+        "authors": "Mirabella G, Privitera G, Montana A, Esposto LU, Santonocito EF, David E, Foti PV, Palmucci S, Romeo P, Basile A",
+        "journal": "La Radiologia medica",
+        "abstract": "",
+        "link": "https://pubmed.ncbi.nlm.nih.gov/41686396/",
+        "pdf": "",
+        "category": "ai",
+        "pub_date": "2026 Feb 13",
+        "source": "pubmed"
+      },
+      {
+        "id": "41686387",
+        "title": "Neural Vision Restoration in Ophthalmology.",
+        "authors": "Shah J, Pathuri S, Ong J, Greenbaum R, Melkumyan N, Lee R, Rezaei K, Parsons AD, Zheng J, Golnik K, Lee AG",
+        "journal": "Annals of biomedical engineering",
+        "abstract": "",
+        "link": "https://pubmed.ncbi.nlm.nih.gov/41686387/",
+        "pdf": "",
+        "category": "ai",
+        "pub_date": "2026 Feb 13",
+        "source": "pubmed"
+      },
+      {
+        "id": "41686358",
+        "title": "ContraIndicator: A Natural Language Processing-Based Approach to Potential Drug-Drug Interaction Detection in Pediatric Intensive Care.",
+        "authors": "Singh P, Devadiga A, Pal R, Betrabet PR, Sankar J, Sethi T, Lodha R",
+        "journal": "Clinical drug investigation",
+        "abstract": "",
+        "link": "https://pubmed.ncbi.nlm.nih.gov/41686358/",
+        "pdf": "",
+        "category": "ai",
+        "pub_date": "2026 Feb 13",
+        "source": "pubmed"
+      },
+      {
+        "id": "41686238",
+        "title": "Artificial intelligence-assisted reading of non-contrast prostate MRI: application and concordance with expert interpretation in a screening population within the PROSA trial.",
+        "authors": "Messina E, Borrelli A, Mezzapesa F, Laschena L, Lucciola S, Novelli S, Landini N, Pecoraro M, Sciarra A, Santini D, Panebianco V",
+        "journal": "European radiology",
+        "abstract": "",
+        "link": "https://pubmed.ncbi.nlm.nih.gov/41686238/",
+        "pdf": "",
+        "category": "ai",
+        "pub_date": "2026 Feb 13",
+        "source": "pubmed"
+      }
+    ],
+    "2026 Feb 12": [
+      {
+        "id": "41681124",
+        "title": "Gaza: rethinking and decolonizing mental health responses in humanitarian emergencies.",
+        "authors": "Mc Mahon A, Merchant H, Alkhatib S, Khanyari S, Alami T, Sader E, Nachabe J, El-Khoury J, Jabr S",
+        "journal": "International review of psychiatry (Abingdon, England)",
+        "abstract": "",
+        "link": "https://pubmed.ncbi.nlm.nih.gov/41681124/",
+        "pdf": "",
+        "category": "psychology",
+        "pub_date": "2026 Feb 12",
+        "source": "pubmed"
+      },
+      {
+        "id": "41680519",
+        "title": "Exercise rewires the brain - boosting the body's endurance.",
+        "authors": "Lenharo M",
+        "journal": "Nature",
+        "abstract": "",
+        "link": "https://pubmed.ncbi.nlm.nih.gov/41680519/",
+        "pdf": "",
+        "category": "neuroscience",
+        "pub_date": "2026 Feb 12",
+        "source": "pubmed"
+      },
+      {
+        "id": "41680221",
+        "title": "A Multimodal Dataset for Neurophysiological and AI Applications.",
+        "authors": "Trujillo J, Ferrer-Cascales R, Teruel MA, Ruiz-Robledillo N, Sanchis J, García-Ponsoda S, Panagiotidis-Arrizabalaga A, Albaladejo-Blázquez N, Martínez-Nicolás Á, García-Carrasco J, Reina A, Lavalle A, Maté A, Costa-López B",
+        "journal": "Scientific data",
+        "abstract": "",
+        "link": "https://pubmed.ncbi.nlm.nih.gov/41680221/",
+        "pdf": "",
+        "category": "neuroscience",
+        "pub_date": "2026 Feb 12",
+        "source": "pubmed"
+      }
+    ],
+    "2026 Feb 10": [
+      {
+        "id": "41679594",
+        "title": "Social, institutional, and political climates shape the experiences and careers of LGBTQIA+ neuroscientists worldwide.",
+        "authors": "Pagliaccio D, Grijseels DM, Schechtman E",
+        "journal": "Neuroscience",
+        "abstract": "",
+        "link": "https://pubmed.ncbi.nlm.nih.gov/41679594/",
+        "pdf": "",
+        "category": "neuroscience",
+        "pub_date": "2026 Feb 10",
+        "source": "pubmed"
+      }
+    ],
+    "2026 Feb": [
+      {
+        "id": "41686838",
+        "title": "Predicting vesicoureteral reflux outcomes using artificial intelligence: A critical appraisal using APPRAISE-AI.",
+        "authors": "Khondker A, Kaushal S, Wu J, Gupta N, Kwong JC, Li T, Erdman L, Rickard M, Lorenzo AJ",
+        "journal": "PLOS digital health",
+        "abstract": "",
+        "link": "https://pubmed.ncbi.nlm.nih.gov/41686838/",
+        "pdf": "",
+        "category": "ai",
+        "pub_date": "2026 Feb",
+        "source": "pubmed"
+      }
+    ],
+    "2026": [
+      {
+        "id": "41686854",
+        "title": "The time-place maze: A novel behavioral apparatus for assessing integrated spatial-temporal processing in rats.",
+        "authors": "Amlashi FI, Ashkbari A, Jahanshahi M, Sohrabi A, Ahmadi-Noorbakhsh S",
+        "journal": "PloS one",
+        "abstract": "",
+        "link": "https://pubmed.ncbi.nlm.nih.gov/41686854/",
+        "pdf": "",
+        "category": "neuroscience",
+        "pub_date": "2026",
+        "source": "pubmed"
+      },
+      {
+        "id": "41684440",
+        "title": "The Comet Toolbox: Improving robustness in network neuroscience through multiverse analysis.",
+        "authors": "Burkhardt M, Gießing C",
+        "journal": "Imaging neuroscience (Cambridge, Mass.)",
+        "abstract": "",
+        "link": "https://pubmed.ncbi.nlm.nih.gov/41684440/",
+        "pdf": "",
+        "category": "neuroscience",
+        "pub_date": "2026",
+        "source": "pubmed"
+      }
+    ]
+  },
+  "last_update": "2026-02-14 09:21:06",
+  "total_papers": 38
+}

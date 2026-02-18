@@ -1,0 +1,22 @@
+{
+  "papers": {
+    "2026-02-14": [
+      {
+        "id": "test1",
+        "title": "测试翻译功能",
+        "original_title": "Testing Translation Function",
+        "authors": "Test Author",
+        "journal": "Test Journal",
+        "abstract": "这是一个测试翻译功能的摘要。",
+        "original_abstract": "This is a test abstract for translation function.",
+        "link": "https://example.com",
+        "pdf": "https://example.com/pdf",
+        "category": "psychology",
+        "pub_date": "2026-02-14",
+        "source": "test"
+      }
+    ]
+  },
+  "last_update": "2026-02-14 12:00:00",
+  "total_papers": 1
+}

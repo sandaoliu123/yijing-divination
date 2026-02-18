@@ -1,0 +1,11 @@
+{
+  "name": "yijing-divination",
+  "version": "1.0.0",
+  "description": "周易·大衍卜筮",
+  "scripts": {
+    "build": "echo 'Static site'"
+  },
+  "keywords": ["yijing", "divination"],
+  "author": "",
+  "license": "MIT"
+}
